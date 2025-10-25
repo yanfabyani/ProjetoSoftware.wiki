@@ -4,37 +4,37 @@ direction TB
 
 %% ========= Camada 1: Interface e Serviços =========
 class InterfaceSistema {
-  + exibirFormularioIdentificacao()
-  + exibirFormularioPerfil()
-  + exibirTermoCompromisso()
+  + exibirFormularioIdentificacao()\n
+  + exibirFormularioPerfil()\n
+  + exibirTermoCompromisso()\n
   + exibirMensagemValidacao()
 }
 
 class ServicoCandidato {
-  + buscarPorEmailOuCPF(email:String, cpfOuCnpj:String)
-  + criarCandidato(c:Candidato)
-  + atualizarCandidato(c:Candidato)
+  + buscarPorEmailOuCPF(email:String, cpfOuCnpj:String)\n
+  + criarCandidato(c:Candidato)\n
+  + atualizarCandidato(c:Candidato)\n
   + validarEmailExistente(email:String)
 }
 
 class ServicoValidacao {
-  + validarFormularioIdentificacao(f:FormularioIdentificacao) bool
-  + validarFormularioPerfil(f:FormularioPerfil) bool
+  + validarFormularioIdentificacao(f:FormularioIdentificacao) bool\n
+  + validarFormularioPerfil(f:FormularioPerfil) bool\n
   + validarCertidoes(certs:List~Certidao~) bool
 }
 
 class ServicoToken {
-  + obterTermoCompromisso() TermoCompromisso
+  + obterTermoCompromisso() TermoCompromisso\n
   + registrarAceite(idCandidato:long, aceite:boolean)
 }
 
 class ServicoEmail {
-  + enviarEmailValidacao(email:String, token:String)
+  + enviarEmailValidacao(email:String, token:String)\n
   + validarToken(token:String) bool
 }
 
 class ServicoAfiliacao {
-  + atualizarStatus(idCandidato:long, status:String)
+  + atualizarStatus(idCandidato:long, status:String)\n
   + obterStatus(idCandidato:long) String
 }
 
@@ -46,74 +46,74 @@ InterfaceSistema ..> ServicoAfiliacao : usa
 
 %% ========= Camada 2: Domínio =========
 class Candidato {
-  - id:String
-  - cpfOuCnpj:String
-  - nome:String
-  - sexo:String
-  - dataNascimento:LocalDate
-  - nacionalidade:String
-  - enderecoResidencial:String
-  - enderecoCorrespondencia:String
-  - profissao:String
-  - status:String
+  - id:String\n
+  - cpfOuCnpj:String\n
+  - nome:String\n
+  - sexo:String\n
+  - dataNascimento:LocalDate\n
+  - nacionalidade:String\n
+  - enderecoResidencial:String\n
+  - enderecoCorrespondencia:String\n
+  - profissao:String\n
+  - status:String\n
   - dataSolicitacao:LocalDateTime
 }
 
 class Afiliacao {
-  - status:String
-  - dataAbertura:LocalDateTime
+  - status:String\n
+  - dataAbertura:LocalDateTime\n
   - motivoRecusa:String
 }
 
 class Perfil {
-  - habilidades:List~String~
+  - habilidades:List~String~\n
   - interesses:List~String~
 }
 
 class TermoCompromisso {
-  - conteudo:String
+  - conteudo:String\n
   - dataAceite:LocalDateTime
 }
 
 class ContaAcesso {
-  - login:String
-  - senha:String
+  - login:String\n
+  - senha:String\n
   - dataCriacao:LocalDateTime
 }
 
 class EmailValidacao {
-  - token:String
-  - dataEnvio:LocalDateTime
-  - dataValidacao:LocalDateTime
+  - token:String\n
+  - dataEnvio:LocalDateTime\n
+  - dataValidacao:LocalDateTime\n
   - utilizado:boolean
 }
 
 %% ========= Camada 3: Formulários e Entidades =========
 class FormularioIdentificacao {
-  - nome:String
-  - sexo:String
-  - dataNascimento:LocalDate
-  - nacionalidade:String
-  - enderecoResidencial:String
-  - enderecoCorrespondencia:String
-  - profissao:String
+  - nome:String\n
+  - sexo:String\n
+  - dataNascimento:LocalDate\n
+  - nacionalidade:String\n
+  - enderecoResidencial:String\n
+  - enderecoCorrespondencia:String\n
+  - profissao:String\n
   + validarDados() bool
 }
 
 class FormularioPerfil {
-  - habilidades:List~String~
-  - interesses:List~String~
+  - habilidades:List~String~\n
+  - interesses:List~String~\n
   + validarDados() bool
 }
 
 class Certidao {
-  - tipo:String
-  - dataEmissao:LocalDate
+  - tipo:String\n
+  - dataEmissao:LocalDate\n
   - valida:boolean
 }
 
 class ONG {
-  - nome:String
+  - nome:String\n
   - cnpj:String
 }
 
