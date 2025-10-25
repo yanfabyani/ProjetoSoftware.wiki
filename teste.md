@@ -146,19 +146,6 @@ Candidato "1" --> "1" FormularioIdentificacao : preenche
 Candidato "1" --> "1" FormularioPerfil : preenche
 Candidato "1" --> "0..1" EmailValidacao : valida
 
-%% ========= Âncoras invisíveis para organizar o bloco de voluntários =========
-class _VolAnchorTop
-class _VolAnchorBottom
-
-classDef invis fill:transparent,stroke:transparent,color:transparent
-class _VolAnchorTop invis
-class _VolAnchorBottom invis
-
-%% Posiciona âncoras abaixo de ONG/Certidao ligando-as levemente
-ONG ..> _VolAnchorTop : layout
-_VolAnchorTop ..> _VolAnchorBottom : layout
-Certidao ..> _VolAnchorTop : layout
-
 %% ========= Bloco Voluntariado (vai ficar abaixo por causa das âncoras) =========
 class Voluntariado {
   - tipo:String
