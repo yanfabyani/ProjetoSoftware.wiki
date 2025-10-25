@@ -3,15 +3,14 @@
   "theme": "base",
   "themeVariables": {
     "fontFamily": "Inter, Segoe UI, Roboto, Helvetica, Arial",
-    "primaryColor": "#F8FAFC",          /* branco gelo */
-    "primaryTextColor": "#111111",      /* preto suave */
+    "primaryColor": "#F8FAFC",          "primaryBorderColor": "#000000",
+    "primaryTextColor": "#111111",
     "secondaryTextColor": "#333333",
-    "lineColor": "#000000",             /* linhas pretas */
-    "actorBorder": "#000000",
-    "actorTextColor": "#111111",
-    "noteBkgColor": "#F9FAFB",          /* fundo gelo */
-    "noteTextColor": "#111111",
-    "signalColor": "#111111"
+    "lineColor": "#000000",
+    "actorBkg": "#F8FAFC",              "actorBorder": "#000000", "actorTextColor": "#111111",
+    "noteBkgColor": "#F3F4F6",          "noteTextColor": "#111111",
+    "activationBorderColor": "#000000", "activationBkgColor": "#FFFFFF",
+    "sequenceNumberColor": "#111111",   "signalColor": "#111111"
   }
 }}%%
 sequenceDiagram
