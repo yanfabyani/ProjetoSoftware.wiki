@@ -128,22 +128,9 @@ class ONG {
   - cnpj:String
 }
 
-class Voluntariado {
-  - tipo:String
-}
+class DummyAnchor { } %% (ancora lógica para ajudar o layout)
 
-class VoluntarioPF {
-  - cpf:String
-}
-
-class VoluntarioPJ {
-  - representante:String
-}
-
-VoluntarioPF --|> Voluntariado
-VoluntarioPJ --|> Voluntariado
-
-%% ======= Relações entre as camadas =======
+%% ======= Relações entre as camadas (sem voluntários ainda) =======
 ServicoCandidato ..> Candidato
 ServicoValidacao ..> FormularioIdentificacao
 ServicoValidacao ..> FormularioPerfil
@@ -161,7 +148,21 @@ Candidato "1" --> "1" FormularioIdentificacao : preenche
 Candidato "1" --> "1" FormularioPerfil : preenche
 Candidato "1" --> "0..1" EmailValidacao : valida
 
-ONG "1" --> "0..*" Voluntariado : oferece
-Voluntariado "1" --> "0..*" Certidao : anexa
-ONG "1" --> "0..*" Certidao : emite
-```
+%% ========= BLOCO FINAL — Voluntários (vai para baixo) =========
+namespace Voluntarios {
+  class Voluntariado {
+    - tipo:String
+  }
+  class VoluntarioPF {
+    - cpf:String
+  }
+  class VoluntarioPJ {
+    - representante:String
+  }
+}
+Voluntarios.VoluntarioPF --|> Voluntarios.Voluntariado
+Voluntarios.VoluntarioPJ --|> Voluntarios.Voluntariado
+
+ONG "1" --> "0..*" Voluntarios.Voluntariado : oferece
+Voluntarios.Voluntariado "1" --> "0..*" Certidao : anexa
+ONG "1" --> "
