@@ -20,7 +20,8 @@ sequenceDiagram
     participant SE as ServicoEmail
     participant SA as ServicoAfiliacao
 
-    Note over V, SA: Fluxo principal de afiliação
+    %% ====== SEÇÃO 1 ======
+    Note over V, SA: 🟦 FLUXO PRINCIPAL DE AFILIAÇÃO
 
     V->>UI: acessarPáginaAfiliação()
     UI->>SC: buscarPorEmailOuCPF(email, cpfOuCnpj)
@@ -36,6 +37,9 @@ sequenceDiagram
     SC-->>UI: confirmado
     UI-->>V: exibirFormulárioPerfil()
 
+    %% ====== SEÇÃO 2 ======
+    Note over V, SA: 🟦 PREENCHIMENTO DO PERFIL
+
     V->>UI: enviarFormulárioPerfil()
     UI->>SV: validarFormulárioPerfil()
     Note right of SV: Caso o formulário seja inválido, mostrar erros.<br>Se confirmado, atualizar candidato com o perfil.
@@ -43,15 +47,21 @@ sequenceDiagram
     UI->>SC: atualizarCandidato()
     SC-->>UI: confirmado
 
+    %% ====== SEÇÃO 3 ======
+    Note over V, SA: 🟦 TERMO DE COMPROMISSO
+
     UI->>ST: obterTermoCompromisso()
     ST-->>UI: termo
     UI-->>V: exibirTermoCompromisso()
     Note over V, ST: O voluntário deve aceitar ou recusar o termo de compromisso.
 
     V->>UI: aceitarTermoCompromisso()
-    Note right of V: Se o termo for aceito, o fluxo segue para a<br>validação e atualização do status.<br>Se recusado, o processo é encerrado.
+    Note right of V: Se o termo for aceito, o fluxo segue.<br>Se recusado, o processo é encerrado.
     UI->>ST: registrarAceite(true)
     ST-->>UI: confirmado
+
+    %% ====== SEÇÃO 4 ======
+    Note over V, SA: 🟦 VALIDAÇÃO E ATUALIZAÇÃO DE STATUS
 
     UI->>SA: atualizarStatus("Aguardando Validação")
     SA-->>UI: confirmado
@@ -59,6 +69,6 @@ sequenceDiagram
     UI->>SE: enviarEmailValidacao()
     SE-->>UI: confirmado
     UI-->>V: "Confira seu e-mail para validar"
-    Note right of SE: Um token é gerado e enviado ao e-mail do voluntário.<br>Ao validar o token, o status passa para “Ativo”.
+    Note right of SE: Um token é gerado e enviado ao e-mail do voluntário.<br>Após a validação, o status passa para “Ativo”.
 
-    Note over V, SA: Após a validação do e-mail, o status final<br>do candidato é atualizado para “Ativo”.
+    Note over V, SA: ✅ STATUS FINAL: "ATIVO"
