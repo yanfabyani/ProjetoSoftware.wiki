@@ -153,31 +153,4 @@ Candidato "1" --> "0..1" EmailValidacao : valida
 ONG "1" --> "0..*" Voluntariado : oferece
 Voluntariado "1" --> "0..*" Certidao : anexa
 ONG "1" --> "0..*" Certidao : emite
-
-%% ======= CORES (uma classe por linha para compatibilidade do GitHub) =======
-classDef servico fill:#E6E0FF,stroke:#555,stroke-width:1px
-classDef dominio fill:#D9EAFD,stroke:#333,stroke-width:1px
-classDef entidade fill:#D9FDD9,stroke:#333,stroke-width:1px
-
-class InterfaceSistema servico
-class ServicoCandidato servico
-class ServicoValidacao servico
-class ServicoToken servico
-class ServicoEmail servico
-class ServicoAfiliacao servico
-
-class Candidato dominio
-class Afiliacao dominio
-class Perfil dominio
-class TermoCompromisso dominio
-class ContaAcesso dominio
-class EmailValidacao dominio
-
-class FormularioIdentificacao entidade
-class FormularioPerfil entidade
-class Certidao entidade
-class ONG entidade
-class Voluntariado entidade
-class VoluntarioPF entidade
-class VoluntarioPJ entidade
 ```
