@@ -1,4 +1,8 @@
-```mermaid
+```
+
+
+
+mermaid
 %%{init: {
   "theme": "base",
   "themeVariables": {
@@ -99,7 +103,6 @@ class EmailValidacao {
   - utilizado:boolean
 }
 
-%% ========= Camada 3: Formulários e Entidades =========
 class FormularioIdentificacao {
   - nome:String
   - sexo:String
@@ -128,9 +131,7 @@ class ONG {
   - cnpj:String
 }
 
-class DummyAnchor { } %% (ancora lógica para ajudar o layout)
-
-%% ======= Relações entre as camadas (sem voluntários ainda) =======
+%% ======= Relações (sem voluntários ainda) =======
 ServicoCandidato ..> Candidato
 ServicoValidacao ..> FormularioIdentificacao
 ServicoValidacao ..> FormularioPerfil
@@ -148,21 +149,27 @@ Candidato "1" --> "1" FormularioIdentificacao : preenche
 Candidato "1" --> "1" FormularioPerfil : preenche
 Candidato "1" --> "0..1" EmailValidacao : valida
 
-%% ========= BLOCO FINAL — Voluntários (vai para baixo) =========
-namespace Voluntarios {
-  class Voluntariado {
-    - tipo:String
-  }
-  class VoluntarioPF {
-    - cpf:String
-  }
-  class VoluntarioPJ {
-    - representante:String
-  }
+%% ========= Camada 4: Voluntariado (definido por último para descer) =========
+class Voluntariado {
+  - tipo:String
 }
-Voluntarios.VoluntarioPF --|> Voluntarios.Voluntariado
-Voluntarios.VoluntarioPJ --|> Voluntarios.Voluntariado
+class VoluntarioPF {
+  - cpf:String
+}
+class VoluntarioPJ {
+  - representante:String
+}
 
-ONG "1" --> "0..*" Voluntarios.Voluntariado : oferece
-Voluntarios.Voluntariado "1" --> "0..*" Certidao : anexa
-ONG "1" --> "
+VoluntarioPF --|> Voluntariado
+VoluntarioPJ --|> Voluntariado
+
+ONG "1" --> "0..*" Voluntariado : oferece
+Voluntariado "1" --> "0..*" Certidao : anexa
+ONG "1" --> "0..*" Certidao : emite
+
+
+
+
+
+
+```
