@@ -14,141 +14,139 @@
 }}%%
 sequenceDiagram
     autonumber
-    actor Usuario as Usuário (PF)
-    actor ONG as ONG (Candidato PJ)
+    actor V as Voluntário (PF/PJ)
     participant UI as InterfaceSistema
-    participant SV as ServicoValidacao
     participant SC as ServicoCandidato
-    participant SE as ServicoEmail
+    participant SV as ServicoValidacao
     participant ST as ServicoToken
+    participant SE as ServicoEmail
     participant SA as ServicoAfiliacao
 
-    %% ===== CADASTRO PF =====
-    rect rgba(255,251,234,0.6)
-    Note over Usuario,UI: CADASTRO (PF)
-    Usuario->>UI: exibirFormularioIdentificacao()
-    UI-->>Usuario: formulário identificação
-    Usuario->>UI: enviar(FormularioIdentificacao)
-    UI->>SV: validarFormularioIdentificacao(f)
-    SV-->>UI: ok | erros
+    Note over V,SA: Fluxo Principal — Solicitação de Afiliação (baseado no diagrama de classes)
 
-    alt Identificação OK
-        UI-->>Usuario: exibirFormularioPerfil()
-        Usuario->>UI: enviar(FormularioPerfil)
-        UI->>SV: validarFormularioPerfil(f)
-        SV-->>UI: ok | erros
+    %% ====== Acesso inicial e checagem de existência ======
+    V->>UI: acessarPaginaAfiliação()
+    UI-->>V: exibirFormularioInicial()
 
-        alt Perfil OK
-            UI->>SC: buscarPorEmailOuCPF(email, cpfOuCnpj)
-            SC-->>UI: existente? (candidato | null)
+    V->>UI: informarEmailCPF(email, cpfOuCnpj)
+    UI->>SC: buscarPorEmailOuCPF(email, cpfOuCnpj)
+    alt Email/CPF já existe
+        SC-->>UI: Candidato existente
+        UI-->>V: exibirMensagemValidacao("Já existe cadastro")
+    else Novo cadastro
+        SC-->>UI: null
+        UI-->>V: exibirFormularioIdentificacao()
+    end
 
-            alt Já existe
-                UI-->>Usuario: "E-mail/CPF já cadastrado"
-            else Novo
-                UI->>SC: criarCandidato(c: Candidato PF)
-                SC-->>UI: idCandidato
-                UI->>SE: enviarEmailValidacao(email, token)
-                SE-->>UI: enviado | erro
-                alt E-mail enviado
-                    UI-->>Usuario: "Confira seu e-mail para validar"
-                else Falha ao enviar
-                    UI-->>Usuario: "Falha ao enviar e-mail" (tentar novamente)
-                end
+    %% ====== Identificação ======
+    V->>UI: preencherFormularioIdentificacao(dadosIdent)
+    UI->>SV: validarFormularioIdentificacao(dadosIdent)
+    alt Identificação inválida
+        SV-->>UI: erros
+        UI-->>V: exibirErrosFormulario(erros)
+    else OK
+        SV-->>UI: ok
+        UI->>SC: criarCandidato(c: Candidato)
+        SC-->>UI: idCandidato
+        %% ----- Variante PJ (CNPJ/ONG/Representante) -----
+        opt Candidato é PJ (CNPJ)
+            UI-->>V: solicitarCertidoesERepresentante()
+            V->>UI: anexarCertidoesPJ(certidoes)
+            V->>UI: informarRepresentante(dadosRep)
+            UI->>SV: validarCertidoes(certidoes)
+            UI->>SV: validarFormularioIdentificacao(dadosRep)
+            alt PJ inválido
+                SV-->>UI: erros
+                UI-->>V: exibirErrosFormulario(erros)
+            else PJ OK
+                SV-->>UI: ok
+                UI->>SC: atualizarCandidato(c/ certidões + representante)
+                SC-->>UI: confirmação
             end
-        else Perfil inválido
-            UI-->>Usuario: "Erros no perfil"
         end
-    else Identificação inválida
-        UI-->>Usuario: "Erros na identificação"
-    end
+        UI-->>V: exibirFormularioPerfil()
     end
 
-    %% ===== CADASTRO ONG =====
-    rect rgba(255,251,234,0.45)
-    Note over ONG,UI: CADASTRO (ONG/PJ)
-    ONG->>UI: iniciar cadastro ONG
-    UI->>SC: criarCandidato(c: ONG como Candidato PJ)
-    SC-->>UI: idCandidato
-    UI->>SE: enviarEmailValidacao(email, token)
-    SE-->>UI: enviado
-    UI-->>ONG: "Valide o e-mail para prosseguir"
+    %% ====== Perfil ======
+    V->>UI: preencherFormularioPerfil(habilidades, interesses)
+    UI->>SV: validarFormularioPerfil(perfil)
+    alt Perfil inválido
+        SV-->>UI: erros
+        UI-->>V: exibirErrosFormulario(erros)
+    else OK
+        SV-->>UI: ok
+        UI->>SC: atualizarCandidato(perfil)
+        SC-->>UI: confirmação
+        %% Termo de compromisso
+        UI->>ST: obterTermoCompromisso()
+        ST-->>UI: TermoCompromisso
+        UI-->>V: exibirTermoCompromisso(termo)
     end
 
-    %% ===== VALIDAÇÃO DE E-MAIL =====
-    rect rgba(255,251,234,0.6)
-    Note over Usuario,UI: VALIDAÇÃO DE E-MAIL
-    Usuario->>UI: acessarLinkValidacao(token)
-    UI->>SE: validarToken(token)
-    SE-->>UI: statusToken (valido | invalido | expirado | utilizado)
+    %% ====== Termo (aceite/recusa) ======
+    alt Aceita Termo
+        V->>UI: aceitarTermoCompromisso()
+        UI->>ST: registrarAceite(idCandidato, true)
+        ST-->>UI: confirmado
 
-    alt Token válido
-        UI-->>Usuario: "E-mail validado com sucesso"
-    else Token inválido/expirado
-        UI-->>Usuario: "Link inválido ou expirado"
-        opt Reenvio de token
-            Usuario->>UI: solicitar reenvio
-            UI->>SE: enviarEmailValidacao(email, novoToken)
-            SE-->>UI: enviado | erro
-            UI-->>Usuario: "Novo link enviado" / "Falha no envio"
+        %% Status inicial pós-termo
+        UI->>SA: atualizarStatus(idCandidato, "Aguardando Validação")
+        SA-->>UI: ok
+
+        %% Envio de e-mail para validação (token)
+        UI->>SE: enviarEmailValidacao(email)
+        SE->>SE: gerarTokenValidacao()
+        SE-->>UI: enviado
+        UI-->>V: exibirMensagemValidacaoEmail()
+
+        %% ====== Validação de e-mail por token ======
+        Note over V,SE: Validação de e-mail (token)
+        V->>UI: acessarLinkValidacao(token)
+        UI->>SE: validarToken(token)
+        alt Token válido
+            SE-->>UI: valido
+            UI->>SA: atualizarStatus(idCandidato, "Aguardando Aprovação")
+            SA-->>UI: ok
+            UI-->>V: exibirMensagemValidacao("E-mail validado")
+        else Inválido/expirado
+            SE-->>UI: invalido
+            UI-->>V: exibirMensagemValidacao("Link inválido/expirado")
+            opt Reenviar link
+                V->>UI: solicitarReenvioToken()
+                UI->>SE: enviarEmailValidacao(email)
+                SE-->>UI: novo link enviado
+                UI-->>V: exibirMensagemValidacao("Novo link enviado")
+            end
+        else Já utilizado
+            SE-->>UI: utilizado
+            UI-->>V: exibirMensagemValidacao("Link já utilizado")
         end
-    else Token já utilizado
-        UI-->>Usuario: "Este link já foi utilizado"
-    end
-    end
 
-    %% ===== ACEITE DO TERMO + CERTIDÕES + AFILIAÇÃO =====
-    rect rgba(255,251,234,0.6)
-    Note over Usuario,UI: ACEITE DO TERMO + CERTIDÕES + AFILIAÇÃO
-    Usuario->>UI: solicitarTermoCompromisso()
-    UI->>ST: obterTermoCompromisso()
-    ST-->>UI: TermoCompromisso
-    UI-->>Usuario: exibirTermoCompromisso()
-    Usuario->>UI: aceitar(aceite=true)
-    UI->>ST: registrarAceite(idCandidato, true)
-    ST-->>UI: registrado
+        %% ====== Certidões finais para aprovação ======
+        Note over V,SV: Envio/validação de certidões para afiliação
+        V->>UI: anexarCertidoesFinais(certidoes)
+        UI->>SV: validarCertidoes(certidoes)
+        alt Certidões OK
+            SV-->>UI: ok
+            UI->>SA: atualizarStatus(idCandidato, "ATIVO")
+            SA-->>UI: ok
+            UI-->>V: exibirMensagemValidacao("Status: ATIVO")
+        else Pendências
+            SV-->>UI: erros
+            UI->>SA: atualizarStatus(idCandidato, "RECUSADO")
+            SA-->>UI: ok
+            UI-->>V: exibirErrosFormulario(erros)
+            UI-->>V: exibirMensagemValidacao("Status: RECUSADO")
+        end
 
-    Usuario->>UI: anexar certidões
-    UI->>SV: validarCertidoes(certs)
-    SV-->>UI: ok | erros(lista)
-
-    alt Certidões OK
-        UI->>SA: atualizarStatus(idCandidato, "ATIVO")
+    else Não aceita Termo
+        V->>UI: rejeitarTermoCompromisso()
+        UI->>ST: registrarAceite(idCandidato, false)
+        ST-->>UI: confirmado
+        UI->>SA: atualizarStatus(idCandidato, "BLOQUEADO")
         SA-->>UI: ok
-        UI->>SA: obterStatus(idCandidato)
-        SA-->>UI: "ATIVO"
-        UI-->>Usuario: "Termo aceito. Status: ATIVO"
-    else Certidões com erro
-        UI->>SA: atualizarStatus(idCandidato, "RECUSADO")
-        SA-->>UI: ok
-        UI->>SA: obterStatus(idCandidato)
-        SA-->>UI: "RECUSADO"
-        UI-->>Usuario: "Pendências nas certidões. Status: RECUSADO"
-    end
+        UI-->>V: exibirMensagemValidacao("Processo encerrado")
+        UI-->>V: exibirTelaInicial()
     end
 
-    %% ===== VOLUNTARIADO =====
-    rect rgba(255,251,234,0.6)
-    Note over ONG,UI: VOLUNTARIADO — oferta e participação
-    ONG->>UI: criar Oferta de Voluntariado
-    UI->>SA: atualizarStatus(idONG, "ATIVO")
-    SA-->>UI: ok
-    UI-->>ONG: oferta publicada
-
-    Usuario->>UI: aplicar no Voluntariado
-    UI-->>Usuario: solicitar certidões (se necessário)
-    Usuario->>UI: anexar certidões
-    UI->>SV: validarCertidoes(certs)
-    SV-->>UI: ok | erros
-
-    alt Certidões OK
-        UI-->>Usuario: "Aplicação aceita"
-        UI-->>ONG: "Novo voluntário aprovado"
-    else Certidões com erro
-        UI-->>Usuario: "Pendências nas certidões"
-        UI-->>ONG: "Candidato com pendências"
-    end
-    end
-
-    %% ===== LOG FINAL =====
-    Note over UI: Todas as etapas registradas em log/auditoria
 ```
