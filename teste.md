@@ -3,14 +3,12 @@
   "theme": "base",
   "themeVariables": {
     "fontFamily": "Inter, Segoe UI, Roboto, Helvetica, Arial",
-    "primaryColor": "#F8FAFC",          "primaryBorderColor": "#000000",
+    "primaryColor": "#F8FAFC",
     "primaryTextColor": "#111111",
-    "secondaryTextColor": "#333333",
     "lineColor": "#000000",
-    "actorBkg": "#F8FAFC",              "actorBorder": "#000000", "actorTextColor": "#111111",
-    "noteBkgColor": "#F3F4F6",          "noteTextColor": "#111111",
-    "activationBorderColor": "#000000", "activationBkgColor": "#FFFFFF",
-    "sequenceNumberColor": "#111111",   "signalColor": "#111111"
+    "actorBorder": "#000000",
+    "noteBkgColor": "#F9FAFB",
+    "noteTextColor": "#111111"
   }
 }}%%
 sequenceDiagram
@@ -26,26 +24,21 @@ sequenceDiagram
 
     V->>UI: acessarPáginaAfiliação()
     UI->>SC: buscarPorEmailOuCPF(email, cpfOuCnpj)
-    alt Já existe
-        SC-->>UI: candidato encontrado
-        UI-->>V: mostrarMensagem("Cadastro já existente")
-    else Novo cadastro
-        SC-->>UI: null
-        UI-->>V: exibirFormulárioIdentificação()
-        V->>UI: enviarFormulárioIdentificação()
-        UI->>SV: validarFormulárioIdentificação()
-        alt inválido
-            SV-->>UI: erros
-            UI-->>V: mostrarErros()
-        else válido
-            UI->>SC: criarCandidato()
-            SC-->>UI: confirmado
-            UI-->>V: exibirFormulárioPerfil()
-        end
-    end
+    Note right of SC: Caso o e-mail/CPF já exista,<br>exibir mensagem de erro.
+    SC-->>UI: candidato (encontrado ou não)
+    UI-->>V: exibirFormulárioIdentificação()
+
+    V->>UI: enviarFormulárioIdentificação()
+    UI->>SV: validarFormulárioIdentificação()
+    Note right of SV: Se inválido, exibir erros<br>Se válido, prosseguir
+    SV-->>UI: resultado
+    UI->>SC: criarCandidato()
+    SC-->>UI: confirmado
+    UI-->>V: exibirFormulárioPerfil()
 
     V->>UI: enviarFormulárioPerfil()
     UI->>SV: validarFormulárioPerfil()
+    Note right of SV: Se válido, atualizar candidato
     SV-->>UI: confirmado
     UI->>SC: atualizarCandidato()
     SC-->>UI: confirmado
@@ -54,24 +47,16 @@ sequenceDiagram
     ST-->>UI: termo
     UI-->>V: exibirTermoCompromisso()
 
-    alt aceita termo
-        V->>UI: aceitarTermoCompromisso()
-        UI->>ST: registrarAceite(true)
-        ST-->>UI: confirmado
-        UI->>SA: atualizarStatus("Aguardando Validação")
-        SA-->>UI: confirmado
-        UI->>SE: enviarEmailValidacao()
-        SE-->>UI: confirmado
-        UI-->>V: "Confira seu e-mail para validar"
-    else recusa termo
-        V->>UI: rejeitarTermoCompromisso()
-        UI->>ST: registrarAceite(false)
-        ST-->>UI: confirmado
-        UI->>SA: atualizarStatus("Bloqueado")
-        SA-->>UI: confirmado
-        UI-->>V: "Processo encerrado"
-    end
+    Note over V, ST: Se o voluntário aceitar o termo, o fluxo continua.<br>Se recusar, o processo é encerrado.
+    V->>UI: aceitarTermoCompromisso()
+    UI->>ST: registrarAceite(true)
+    ST-->>UI: confirmado
 
-    Note over V, SA: Após a validação do e-mail, o status é atualizado para "Ativo"
+    UI->>SA: atualizarStatus("Aguardando Validação")
+    SA-->>UI: confirmado
 
-```
+    UI->>SE: enviarEmailValidacao()
+    SE-->>UI: confirmado
+    UI-->>V: "Confira seu e-mail para validar"
+
+    Note over V, SA: Após a validação do e-mail, o status<br>é atualizado automaticamente para "Ativo"
