@@ -17,45 +17,47 @@ sequenceDiagram
         UI-->>V: mostrarMensagem("Cadastro já existente")
     else Novo cadastro
         SC-->>UI: null
-        UI-->>V: exibirFormIdentificação()
-        V->>UI: enviarFormIdentificação()
-        UI->>SV: validarFormIdentificação()
+        UI-->>V: exibirFormulárioIdentificação()
+        V->>UI: enviarFormulárioIdentificação()
+        UI->>SV: validarFormulárioIdentificação()
         alt inválido
             SV-->>UI: erros
             UI-->>V: mostrarErros()
         else válido
             UI->>SC: criarCandidato()
-            SC-->>UI: ok
-            UI-->>V: exibirFormPerfil()
+            SC-->>UI: confirmado
+            UI-->>V: exibirFormulárioPerfil()
         end
     end
 
-    V->>UI: enviarFormPerfil()
-    UI->>SV: validarFormPerfil()
-    SV-->>UI: ok
+    V->>UI: enviarFormulárioPerfil()
+    UI->>SV: validarFormulárioPerfil()
+    SV-->>UI: confirmado
     UI->>SC: atualizarCandidato()
-    SC-->>UI: ok
+    SC-->>UI: confirmado
 
     UI->>ST: obterTermoCompromisso()
     ST-->>UI: termo
-    UI-->>V: exibirTermo()
+    UI-->>V: exibirTermoCompromisso()
 
     alt aceita termo
-        V->>UI: aceitarTermo()
+        V->>UI: aceitarTermoCompromisso()
         UI->>ST: registrarAceite(true)
-        ST-->>UI: ok
+        ST-->>UI: confirmado
         UI->>SA: atualizarStatus("Aguardando Validação")
-        SA-->>UI: ok
+        SA-->>UI: confirmado
         UI->>SE: enviarEmailValidacao()
-        SE-->>UI: enviado
+        SE-->>UI: confirmado
         UI-->>V: "Confira seu e-mail para validar"
-    else recusa
-        V->>UI: rejeitarTermo()
+    else recusa termo
+        V->>UI: rejeitarTermoCompromisso()
         UI->>ST: registrarAceite(false)
+        ST-->>UI: confirmado
         UI->>SA: atualizarStatus("Bloqueado")
+        SA-->>UI: confirmado
         UI-->>V: "Processo encerrado"
     end
 
-    Note over V, SA: Após validação do e-mail, o status é atualizado para "Ativo"
+    Note over V, SA: Após a validação do e-mail, o status é atualizado para "Ativo"
 
 ```
