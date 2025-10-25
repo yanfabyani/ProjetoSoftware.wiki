@@ -1,3 +1,4 @@
+```mermaid
 %%{init: {
   "theme": "base",
   "themeVariables": {
@@ -150,3 +151,4 @@ sequenceDiagram
 
     %% ===== LOG FINAL =====
     Note over UI: Todas as etapas registradas em log/auditoria
+```
