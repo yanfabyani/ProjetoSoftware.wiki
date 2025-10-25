@@ -1,8 +1,4 @@
-```
-
-
-
-mermaid
+```mermaid
 %%{init: {
   "theme": "base",
   "themeVariables": {
@@ -166,10 +162,4 @@ VoluntarioPJ --|> Voluntariado
 ONG "1" --> "0..*" Voluntariado : oferece
 Voluntariado "1" --> "0..*" Certidao : anexa
 ONG "1" --> "0..*" Certidao : emite
-
-
-
-
-
-
 ```
