@@ -177,25 +177,4 @@ ONG "1" --> "0..*" Voluntariado : oferece
 Voluntariado "1" --> "0..*" Certidao : anexa
 ONG "1" --> "0..*" Certidao : emite
 
-%% ======= Estilo P&B para todas as caixas =======
-classDef padrao fill:#FAFAFA,stroke:#000,stroke-width:1px
-class InterfaceSistema padrao
-class ServicoCandidato padrao
-class ServicoValidacao padrao
-class ServicoToken padrao
-class ServicoEmail padrao
-class ServicoAfiliacao padrao
-class Candidato padrao
-class Afiliacao padrao
-class Perfil padrao
-class TermoCompromisso padrao
-class ContaAcesso padrao
-class EmailValidacao padrao
-class FormularioIdentificacao padrao
-class FormularioPerfil padrao
-class Certidao padrao
-class ONG padrao
-class Voluntariado padrao
-class VoluntarioPF padrao
-class VoluntarioPJ padrao
 ```
