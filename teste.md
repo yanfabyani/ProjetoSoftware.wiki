@@ -2,40 +2,35 @@
 classDiagram
 direction TB
 
-%% ========= Camada 1: Interface e Serviços =========
+%% ===== Camada 1: Interface e Serviços =====
 class InterfaceSistema {
-  + exibirFormularioIdentificacao()\n
-  + exibirFormularioPerfil()\n
-  + exibirTermoCompromisso()\n
+  + exibirFormularioIdentificacao()
+  + exibirFormularioPerfil()
+  + exibirTermoCompromisso()
   + exibirMensagemValidacao()
 }
-
 class ServicoCandidato {
-  + buscarPorEmailOuCPF(email:String, cpfOuCnpj:String)\n
-  + criarCandidato(c:Candidato)\n
-  + atualizarCandidato(c:Candidato)\n
-  + validarEmailExistente(email:String)
+  + buscarPorEmailOuCPF(email, cpfOuCnpj)
+  + criarCandidato(c)
+  + atualizarCandidato(c)
+  + validarEmailExistente(email)
 }
-
 class ServicoValidacao {
-  + validarFormularioIdentificacao(f:FormularioIdentificacao) bool\n
-  + validarFormularioPerfil(f:FormularioPerfil) bool\n
-  + validarCertidoes(certs:List~Certidao~) bool
+  + validarFormularioIdentificacao(f) bool
+  + validarFormularioPerfil(f) bool
+  + validarCertidoes(certs) bool
 }
-
 class ServicoToken {
-  + obterTermoCompromisso() TermoCompromisso\n
-  + registrarAceite(idCandidato:long, aceite:boolean)
+  + obterTermoCompromisso() TermoCompromisso
+  + registrarAceite(idCandidato, aceite)
 }
-
 class ServicoEmail {
-  + enviarEmailValidacao(email:String, token:String)\n
-  + validarToken(token:String) bool
+  + enviarEmailValidacao(email, token)
+  + validarToken(token) bool
 }
-
 class ServicoAfiliacao {
-  + atualizarStatus(idCandidato:long, status:String)\n
-  + obterStatus(idCandidato:long) String
+  + atualizarStatus(idCandidato, status)
+  + obterStatus(idCandidato) String
 }
 
 InterfaceSistema ..> ServicoCandidato : usa
@@ -44,95 +39,27 @@ InterfaceSistema ..> ServicoToken : usa
 InterfaceSistema ..> ServicoEmail : usa
 InterfaceSistema ..> ServicoAfiliacao : usa
 
-%% ========= Camada 2: Domínio =========
-class Candidato {
-  - id:String\n
-  - cpfOuCnpj:String\n
-  - nome:String\n
-  - sexo:String\n
-  - dataNascimento:LocalDate\n
-  - nacionalidade:String\n
-  - enderecoResidencial:String\n
-  - enderecoCorrespondencia:String\n
-  - profissao:String\n
-  - status:String\n
-  - dataSolicitacao:LocalDateTime
-}
+%% ===== Camada 2: Domínio =====
+class Candidato
+class Afiliacao
+class Perfil
+class TermoCompromisso
+class ContaAcesso
+class EmailValidacao
 
-class Afiliacao {
-  - status:String\n
-  - dataAbertura:LocalDateTime\n
-  - motivoRecusa:String
-}
-
-class Perfil {
-  - habilidades:List~String~\n
-  - interesses:List~String~
-}
-
-class TermoCompromisso {
-  - conteudo:String\n
-  - dataAceite:LocalDateTime
-}
-
-class ContaAcesso {
-  - login:String\n
-  - senha:String\n
-  - dataCriacao:LocalDateTime
-}
-
-class EmailValidacao {
-  - token:String\n
-  - dataEnvio:LocalDateTime\n
-  - dataValidacao:LocalDateTime\n
-  - utilizado:boolean
-}
-
-%% ========= Camada 3: Formulários e Entidades =========
-class FormularioIdentificacao {
-  - nome:String\n
-  - sexo:String\n
-  - dataNascimento:LocalDate\n
-  - nacionalidade:String\n
-  - enderecoResidencial:String\n
-  - enderecoCorrespondencia:String\n
-  - profissao:String\n
-  + validarDados() bool
-}
-
-class FormularioPerfil {
-  - habilidades:List~String~\n
-  - interesses:List~String~\n
-  + validarDados() bool
-}
-
-class Certidao {
-  - tipo:String\n
-  - dataEmissao:LocalDate\n
-  - valida:boolean
-}
-
-class ONG {
-  - nome:String\n
-  - cnpj:String
-}
-
-class Voluntariado {
-  - tipo:String
-}
-
-class VoluntarioPF {
-  - cpf:String
-}
-
-class VoluntarioPJ {
-  - representante:String
-}
+%% ===== Camada 3: Formulários e Entidades =====
+class FormularioIdentificacao
+class FormularioPerfil
+class Certidao
+class ONG
+class Voluntariado
+class VoluntarioPF
+class VoluntarioPJ
 
 VoluntarioPF --|> Voluntariado
 VoluntarioPJ --|> Voluntariado
 
-%% ======= Relações entre as camadas =======
+%% ===== Associações =====
 ServicoCandidato ..> Candidato
 ServicoValidacao ..> FormularioIdentificacao
 ServicoValidacao ..> FormularioPerfil
@@ -149,8 +76,91 @@ Candidato "1" --> "0..*" Certidao : apresenta
 Candidato "1" --> "1" FormularioIdentificacao : preenche
 Candidato "1" --> "1" FormularioPerfil : preenche
 Candidato "1" --> "0..1" EmailValidacao : valida
-
 ONG "1" --> "0..*" Voluntariado : oferece
 Voluntariado "1" --> "0..*" Certidao : anexa
 ONG "1" --> "0..*" Certidao : emite
+
+%% ===== NOTAS com atributos (sem corte) =====
+note for Candidato
+"id
+cpfOuCnpj
+nome
+sexo
+dataNascimento
+nacionalidade
+enderecoResidencial
+enderecoCorrespondencia
+profissao
+status
+dataSolicitacao"
+end note
+
+note for Afiliacao
+"status
+dataAbertura
+motivoRecusa"
+end note
+
+note for Perfil
+"habilidades[ ]
+interesses[ ]"
+end note
+
+note for TermoCompromisso
+"conteudo
+dataAceite"
+end note
+
+note for ContaAcesso
+"login
+senha
+dataCriacao"
+end note
+
+note for EmailValidacao
+"token
+dataEnvio
+dataValidacao
+utilizado(bool)"
+end note
+
+note for FormularioIdentificacao
+"nome
+sexo
+dataNascimento
+nacionalidade
+enderecoResidencial
+enderecoCorrespondencia
+profissao
+(validarDados)"
+end note
+
+note for FormularioPerfil
+"habilidades[ ]
+interesses[ ]
+(validarDados)"
+end note
+
+note for Certidao
+"tipo
+dataEmissao
+valida(bool)"
+end note
+
+note for ONG
+"nome
+cnpj"
+end note
+
+note for Voluntariado
+"tipo"
+end note
+
+note for VoluntarioPF
+"cpf"
+end note
+
+note for VoluntarioPJ
+"representante"
+end note
 ```
