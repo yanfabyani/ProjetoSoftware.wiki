@@ -4,37 +4,37 @@ direction TB
 
 %% ========= Camada 1: Interface e Serviços =========
 class InterfaceSistema {
-  + exibirFormularioIdentificacao()\n
-  + exibirFormularioPerfil()\n
-  + exibirTermoCompromisso()\n
+  + exibirFormularioIdentificacao()
+  + exibirFormularioPerfil()
+  + exibirTermoCompromisso()
   + exibirMensagemValidacao()
 }
 
 class ServicoCandidato {
-  + buscarPorEmailOuCPF(email:String, cpfOuCnpj:String)\n
-  + criarCandidato(c:Candidato)\n
-  + atualizarCandidato(c:Candidato)\n
+  + buscarPorEmailOuCPF(email:String, cpfOuCnpj:String)
+  + criarCandidato(c:Candidato)
+  + atualizarCandidato(c:Candidato)
   + validarEmailExistente(email:String)
 }
 
 class ServicoValidacao {
-  + validarFormularioIdentificacao(f:FormularioIdentificacao) bool\n
-  + validarFormularioPerfil(f:FormularioPerfil) bool\n
+  + validarFormularioIdentificacao(f:FormularioIdentificacao) bool
+  + validarFormularioPerfil(f:FormularioPerfil) bool
   + validarCertidoes(certs:List~Certidao~) bool
 }
 
 class ServicoToken {
-  + obterTermoCompromisso() TermoCompromisso\n
+  + obterTermoCompromisso() TermoCompromisso
   + registrarAceite(idCandidato:long, aceite:boolean)
 }
 
 class ServicoEmail {
-  + enviarEmailValidacao(email:String, token:String)\n
+  + enviarEmailValidacao(email:String, token:String)
   + validarToken(token:String) bool
 }
 
 class ServicoAfiliacao {
-  + atualizarStatus(idCandidato:long, status:String)\n
+  + atualizarStatus(idCandidato:long, status:String)
   + obterStatus(idCandidato:long) String
 }
 
@@ -46,74 +46,74 @@ InterfaceSistema ..> ServicoAfiliacao : usa
 
 %% ========= Camada 2: Domínio =========
 class Candidato {
-  - id:String\n
-  - cpfOuCnpj:String\n
-  - nome:String\n
-  - sexo:String\n
-  - dataNascimento:LocalDate\n
-  - nacionalidade:String\n
-  - enderecoResidencial:String\n
-  - enderecoCorrespondencia:String\n
-  - profissao:String\n
-  - status:String\n
+  - id:String
+  - cpfOuCnpj:String
+  - nome:String
+  - sexo:String
+  - dataNascimento:LocalDate
+  - nacionalidade:String
+  - enderecoResidencial:String
+  - enderecoCorrespondencia:String
+  - profissao:String
+  - status:String
   - dataSolicitacao:LocalDateTime
 }
 
 class Afiliacao {
-  - status:String\n
-  - dataAbertura:LocalDateTime\n
+  - status:String
+  - dataAbertura:LocalDateTime
   - motivoRecusa:String
 }
 
 class Perfil {
-  - habilidades:List~String~\n
+  - habilidades:List~String~
   - interesses:List~String~
 }
 
 class TermoCompromisso {
-  - conteudo:String\n
+  - conteudo:String
   - dataAceite:LocalDateTime
 }
 
 class ContaAcesso {
-  - login:String\n
-  - senha:String\n
+  - login:String
+  - senha:String
   - dataCriacao:LocalDateTime
 }
 
 class EmailValidacao {
-  - token:String\n
-  - dataEnvio:LocalDateTime\n
-  - dataValidacao:LocalDateTime\n
+  - token:String
+  - dataEnvio:LocalDateTime
+  - dataValidacao:LocalDateTime
   - utilizado:boolean
 }
 
 %% ========= Camada 3: Formulários e Entidades =========
 class FormularioIdentificacao {
-  - nome:String\n
-  - sexo:String\n
-  - dataNascimento:LocalDate\n
-  - nacionalidade:String\n
-  - enderecoResidencial:String\n
-  - enderecoCorrespondencia:String\n
-  - profissao:String\n
+  - nome:String
+  - sexo:String
+  - dataNascimento:LocalDate
+  - nacionalidade:String
+  - enderecoResidencial:String
+  - enderecoCorrespondencia:String
+  - profissao:String
   + validarDados() bool
 }
 
 class FormularioPerfil {
-  - habilidades:List~String~\n
-  - interesses:List~String~\n
+  - habilidades:List~String~
+  - interesses:List~String~
   + validarDados() bool
 }
 
 class Certidao {
-  - tipo:String\n
-  - dataEmissao:LocalDate\n
+  - tipo:String
+  - dataEmissao:LocalDate
   - valida:boolean
 }
 
 class ONG {
-  - nome:String\n
+  - nome:String
   - cnpj:String
 }
 
@@ -153,4 +153,13 @@ Candidato "1" --> "0..1" EmailValidacao : valida
 ONG "1" --> "0..*" Voluntariado : oferece
 Voluntariado "1" --> "0..*" Certidao : anexa
 ONG "1" --> "0..*" Certidao : emite
+
+%% ======= CORES =======
+classDef servico fill:#E6E0FF,stroke:#555,stroke-width:1px;
+classDef dominio fill:#D9EAFD,stroke:#333,stroke-width:1px;
+classDef entidade fill:#D9FDD9,stroke:#333,stroke-width:1px;
+
+class InterfaceSistema,ServicoCandidato,ServicoValidacao,ServicoToken,ServicoEmail,ServicoAfiliacao servico;
+class Candidato,Afiliacao,Perfil,TermoCompromisso,ContaAcesso,EmailValidacao dominio;
+class FormularioIdentificacao,FormularioPerfil,Certidao,ONG,Voluntariado,VoluntarioPF,VoluntarioPJ entidade;
 ```
