@@ -1,4 +1,19 @@
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, Segoe UI, Roboto, Helvetica, Arial",
+    "primaryColor": "#F8FAFC",          /* branco gelo */
+    "primaryTextColor": "#111111",      /* preto suave */
+    "secondaryTextColor": "#333333",
+    "lineColor": "#000000",             /* linhas pretas */
+    "actorBorder": "#000000",
+    "actorTextColor": "#111111",
+    "noteBkgColor": "#F9FAFB",          /* fundo gelo */
+    "noteTextColor": "#111111",
+    "signalColor": "#111111"
+  }
+}}%%
 sequenceDiagram
     actor V as Voluntário
     participant UI as InterfaceSistema
