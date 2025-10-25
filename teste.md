@@ -77,4 +77,80 @@ class TermoCompromisso {
 
 class ContaAcesso {
   - login:String
-  - senha:Stri
+  - senha:String
+  - dataCriacao:LocalDateTime
+}
+
+class EmailValidacao {
+  - token:String
+  - dataEnvio:LocalDateTime
+  - dataValidacao:LocalDateTime
+  - utilizado:boolean
+}
+
+%% ========= Camada 3: Formulários e Entidades =========
+class FormularioIdentificacao {
+  - nome:String
+  - sexo:String
+  - dataNascimento:LocalDate
+  - nacionalidade:String
+  - enderecoResidencial:String
+  - enderecoCorrespondencia:String
+  - profissao:String
+  + validarDados() bool
+}
+
+class FormularioPerfil {
+  - habilidades:List~String~
+  - interesses:List~String~
+  + validarDados() bool
+}
+
+class Certidao {
+  - tipo:String
+  - dataEmissao:LocalDate
+  - valida:boolean
+}
+
+class ONG {
+  - nome:String
+  - cnpj:String
+}
+
+class Voluntariado {
+  - tipo:String
+}
+
+class VoluntarioPF {
+  - cpf:String
+}
+
+class VoluntarioPJ {
+  - representante:String
+}
+
+VoluntarioPF --|> Voluntariado
+VoluntarioPJ --|> Voluntariado
+
+%% ======= Relações entre as camadas =======
+ServicoCandidato ..> Candidato
+ServicoValidacao ..> FormularioIdentificacao
+ServicoValidacao ..> FormularioPerfil
+ServicoValidacao ..> Certidao
+ServicoToken ..> TermoCompromisso
+ServicoEmail ..> EmailValidacao
+ServicoAfiliacao ..> Afiliacao
+
+Candidato "1" --> "0..1" Afiliacao : possui
+Candidato "1" --> "1" Perfil : tem
+Candidato "1" --> "0..1" TermoCompromisso : aceita
+Candidato "1" --> "1" ContaAcesso : autentica
+Candidato "1" --> "0..*" Certidao : apresenta
+Candidato "1" --> "1" FormularioIdentificacao : preenche
+Candidato "1" --> "1" FormularioPerfil : preenche
+Candidato "1" --> "0..1" EmailValidacao : valida
+
+ONG "1" --> "0..*" Voluntariado : oferece
+Voluntariado "1" --> "0..*" Certidao : anexa
+ONG "1" --> "0..*" Certidao : emite
+```
