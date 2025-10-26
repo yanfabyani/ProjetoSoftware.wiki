@@ -21,7 +21,7 @@ sequenceDiagram
     participant SA as ServicoAfiliacao
 
     %% ====== SEÇÃO 1 ======
-    Note over V, SA: FLUXO PRINCIPAL DE AFILIAÇÃO
+    Note over V, SA: FLUXO PRINCIPAL - SOLICITAÇAO DE AFILIAÇÃO
 
     V->>UI: acessarPáginaAfiliação()
     UI->>SC: buscarPorEmailOuCPF(email, cpfOuCnpj)
