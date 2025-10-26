@@ -8,8 +8,7 @@ UC002 - Solicita Afiliação
 
 ***
 
-<img width="1280" height="793" alt="image" src="https://github.com/user-attachments/assets/505bfc08-8a91-4f8c-8550-1764c7ea691b" />
-
+![WhatsApp Image 2025-10-25 at 18 47 40](https://github.com/user-attachments/assets/8651b531-b964-4ece-9cb1-04b5ad1706ba)
 ***
 
 UC003 - Aprova Afiliação
