@@ -1,6 +1,6 @@
 ***
 
-# Diagrama de sequencia - Solicitar Afiliação
+# Diagrama de sequencia - UC002 Solicitar Afiliação
 
 ***
 
@@ -82,7 +82,7 @@ sequenceDiagram
 ```
 ***
 
-# Diagrama de sequencia - Aprovar Afiliação
+# Diagrama de sequencia - UC003 Aprovar Afiliação
 
 ***
 
