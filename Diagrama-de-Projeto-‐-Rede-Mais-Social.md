@@ -4,14 +4,14 @@
 
 ***
 
-# UC002 - Solicita Afiliação
+## UC002 - Solicita Afiliação
 
 ***
 
 ![WhatsApp Image 2025-10-25 at 18 47 40](https://github.com/user-attachments/assets/8651b531-b964-4ece-9cb1-04b5ad1706ba)
 ***
 
-# UC003 - Aprova Afiliação
+## UC003 - Aprova Afiliação
 
 ***
 
