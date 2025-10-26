@@ -1,3 +1,40 @@
+
+
+
+
+***
+
+UC002 - Solicita Afiliação
+
+***
+
+<img width="1280" height="793" alt="image" src="https://github.com/user-attachments/assets/505bfc08-8a91-4f8c-8550-1764c7ea691b" />
+
+***
+
+UC003 - Aprova Afiliação
+
+***
+
+<img width="1280" height="1079" alt="image" src="https://github.com/user-attachments/assets/ace77521-cf08-4701-a529-f1aef304dbfb" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ```mermaid
 %%{init: {
   "theme": "base",
