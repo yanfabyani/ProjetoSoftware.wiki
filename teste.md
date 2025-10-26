@@ -87,7 +87,7 @@ sequenceDiagram
 ***
 
 
-```mermaid
+
 %%{init: {
   "theme": "base",
   "themeVariables": {
