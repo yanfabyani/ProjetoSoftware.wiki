@@ -15,8 +15,7 @@ UC003 - Aprova Afiliação
 
 ***
 
-<img width="1280" height="1079" alt="image" src="https://github.com/user-attachments/assets/ace77521-cf08-4701-a529-f1aef304dbfb" />
-
+![WhatsApp Image 2025-10-25 at 21 37 29](https://github.com/user-attachments/assets/4004cb8b-7563-44a2-8c33-b7e7da690f90)
 
 
 
