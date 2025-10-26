@@ -79,7 +79,7 @@ sequenceDiagram
 
     Note over V, SA:  STATUS FINAL: "ATIVO"
 
-
+```
 ***
 
 # Diagrama de sequencia - Aprovar Afiliação
@@ -87,7 +87,7 @@ sequenceDiagram
 ***
 
 
-
+```mermaid
 %%{init: {
   "theme": "base",
   "themeVariables": {
