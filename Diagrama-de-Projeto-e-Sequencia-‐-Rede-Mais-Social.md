@@ -1,7 +1,7 @@
 
 ***
 
-## Diagrama de Projeto - UC002 - Solicita Afiliação
+### Diagrama de Projeto - UC002 - Solicita Afiliação
 
 ***
 
@@ -9,7 +9,7 @@
 
 ***
 
-## Diagrama de Projeto - UC002 - Solicita Afiliação
+### Diagrama de Projeto - UC002 - Solicita Afiliação
 
 
 
