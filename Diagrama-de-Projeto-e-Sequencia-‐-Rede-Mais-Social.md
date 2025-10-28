@@ -9,7 +9,7 @@
 
 ***
 
-### Diagrama de Projeto - UC002 - Solicita Afiliação
+### Diagrama de Sequencia - UC002 - Solicita Afiliação
 
 
 
