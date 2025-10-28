@@ -15,7 +15,7 @@
 
 ***
 
-- Contém apenas o caso 1 conforme orientado pela professora.
+- Contém apenas 1 caso conforme orientado pela professora.
 
 
 
