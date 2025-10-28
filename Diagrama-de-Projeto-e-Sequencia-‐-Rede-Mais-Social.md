@@ -5,8 +5,7 @@
 
 ***
 - Completo:
-<img width="1399" height="979" alt="image" src="https://github.com/user-attachments/assets/97a3c534-88eb-4d72-ad53-ba33dba04d30" />
-
+<img width="1330" height="952" alt="image" src="https://github.com/user-attachments/assets/754f7965-76c8-4605-8141-827184340628" />
 - Simplificado:
 <img width="1004" height="952" alt="image" src="https://github.com/user-attachments/assets/3c4a489e-4fda-4afe-9931-af7a01584c44" />
 ***
