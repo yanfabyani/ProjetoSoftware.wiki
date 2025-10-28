@@ -5,7 +5,7 @@
 
 ***
 
-<img width="1583" height="974" alt="diagrama de projeto 002 final" src="https://github.com/user-attachments/assets/7c3b126f-6f22-4c6e-9793-dbfe5e22fa6a" />
+<img width="1335" height="979" alt="image" src="https://github.com/user-attachments/assets/92ba8ae8-b74e-4d7b-b894-3df5221bb506" />
 
 ***
 
