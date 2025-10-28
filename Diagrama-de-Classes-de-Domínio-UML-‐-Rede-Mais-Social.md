@@ -1,4 +1,4 @@
-Os diagramas foram corrigidos conforme orientação na observação da entrega do primeiro bimestre.
+- Os diagramas foram corrigidos conforme orientação na observação da entrega do primeiro bimestre.
 
 ***
 
