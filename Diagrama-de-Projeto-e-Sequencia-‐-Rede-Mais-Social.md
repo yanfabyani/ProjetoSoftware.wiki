@@ -33,7 +33,7 @@ sequenceDiagram
     %% ===== Identificação =====
     A->>UI: abrirFormularioIdentificacao()
     UI->>CV: checarFormularioIdentificacao(form)
-    CV-->>UI: OK / erros
+    CV-->>UI: ok / erros
 
     alt dados válidos
         UI->>CC: localizarPorContato(email, cpfOuCnpj)
@@ -57,7 +57,7 @@ sequenceDiagram
     UI->>A: abrirFormularioPerfil()
     A->>UI: preencher habilidades/interesses
     UI->>CV: checarFormularioPerfil(form)
-    CV-->>UI: OK / erros
+    CV-->>UI: ok / erros
 
     opt dados válidos
         UI->>CC: atualizarDados(candidato + perfil)
