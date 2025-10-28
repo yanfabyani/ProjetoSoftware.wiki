@@ -110,7 +110,6 @@ sequenceDiagram
         activate CA
         CA->>AF: atualizar status
         deactivate CA
-        note right of EV: token expirado/invalidado
     end
 ```
 
