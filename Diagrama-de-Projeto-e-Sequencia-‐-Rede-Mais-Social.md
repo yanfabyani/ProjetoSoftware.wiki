@@ -15,8 +15,8 @@
 
 ```mermaid
 sequenceDiagram
-    %% ===== Participantes (ordem: Ator -> Boundary -> Controls -> Entities) =====
-
+    %% ===== FLUXO PRINCIPAL - SOLICITAÇÃO DE AFILIAÇÃO =====
+    title FLUXO PRINCIPAL — SOLICITAÇÃO DE AFILIAÇÃO
     actor A as Candidato (ator)
     participant UI as InterfaceSistema
     participant CC as ControladorCandidato
