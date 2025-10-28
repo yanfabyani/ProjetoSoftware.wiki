@@ -15,8 +15,8 @@
 
 ```mermaid
 sequenceDiagram
-    autonumber
     %% ===== Participantes (ordem: Ator -> Boundary -> Controls -> Entities) =====
+
     actor A as Candidato (ator)
     participant UI as InterfaceSistema
     participant CC as ControladorCandidato
