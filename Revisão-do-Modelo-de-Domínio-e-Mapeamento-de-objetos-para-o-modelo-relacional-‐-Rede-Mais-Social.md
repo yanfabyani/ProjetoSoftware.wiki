@@ -13,7 +13,7 @@ Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visua
 ***
 
 ### Modelo Conceitual
-<img width="455" height="356" alt="image" src="https://github.com/user-attachments/assets/260c08b0-5ab8-4ff6-8506-39d28cf44bfc" />
+<img width="2029" height="1472" alt="MER-RedeMaisSocial" src="https://github.com/user-attachments/assets/d05633b0-3958-45d6-83d4-f8e71500cc21" />
 
 - Para melhor visualização abrir a imagem em uma nova janela.
 ***
