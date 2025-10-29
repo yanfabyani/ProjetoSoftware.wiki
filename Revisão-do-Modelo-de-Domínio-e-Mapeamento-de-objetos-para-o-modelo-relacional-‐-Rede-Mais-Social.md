@@ -2,6 +2,7 @@
 ***
 
 ## Diagrama de Domínio - Consolidado - Revisado
+- Todas as classes, seus atributos e relacionamentos.
 
 Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visualização com o MER.
 <img width="1335" height="979" alt="image" src="https://github.com/user-attachments/assets/c0b36693-849a-4dc6-b54b-85b6d286cac6" />
@@ -13,12 +14,14 @@ Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visua
 ***
 
 ### Modelo Conceitual
+- As classes foram transformadas em entidades, com seus respectivos atributos e relacionamentos, e as cardinalidades foram melhor definidas.
 <img width="2029" height="1472" alt="MER-RedeMaisSocial" src="https://github.com/user-attachments/assets/d05633b0-3958-45d6-83d4-f8e71500cc21" />
 
 - Para melhor visualização abrir a imagem em uma nova janela.
 ***
 
 ### Modelo Lógico 
+- Cada entidade do MER virou uma tabela, e todos os relacionamentos foram transformados em chaves primárias e estrangeiras.
 <img width="2009" height="1686" alt="RedeMaisSocialLogico" src="https://github.com/user-attachments/assets/a5663702-d099-4083-aefe-34406bcdff1d" />
 
 - Para melhor visualização abrir a imagem em uma nova janela.
