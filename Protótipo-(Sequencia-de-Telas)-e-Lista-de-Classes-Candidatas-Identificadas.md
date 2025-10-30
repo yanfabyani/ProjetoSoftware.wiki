@@ -2,7 +2,7 @@
 
 ***
 
-### Sequencia de Telas
+### Sequencia de Telas (Correção em andamento)
 
 ***
 #### UC002 — Solicitar Afiliação
