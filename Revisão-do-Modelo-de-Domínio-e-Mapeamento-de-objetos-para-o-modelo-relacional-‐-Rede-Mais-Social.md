@@ -28,7 +28,7 @@ Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visua
 ***
 
 ### Script de construção do banco de dados exportado do MER
-```
+```sql
 /* Script Rede Mais Social*/
 
 CREATE TABLE Candidato (
