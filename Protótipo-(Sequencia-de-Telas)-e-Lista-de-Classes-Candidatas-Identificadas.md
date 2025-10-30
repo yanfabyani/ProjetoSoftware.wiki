@@ -1,3 +1,4 @@
+- Esta entrega foi corrigida conforme observação do primeiro bimestre.
 
 ***
 
