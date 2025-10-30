@@ -341,4 +341,4 @@ ALTER TABLE tem ADD CONSTRAINT FK_tem_2
 ***
 
 ### Link do video explicativo: 
-[Projeto de Software - Fabyani Tiva Yan.mp4]
+[[Projeto de Software - Fabyani Tiva Yan.mp4]](https://youtu.be/oGWLsElPkZE)
