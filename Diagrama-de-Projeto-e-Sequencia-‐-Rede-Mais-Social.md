@@ -98,7 +98,7 @@ sequenceDiagram
     Note over CCand: collection candidatos — CRUD e busca por contato
     Note over CPerf: collection perfis — armazena habilidades/interesses
     Note over CAfil: collection afiliacoes — controla status pendente/aprovado/rejeitado
-    Note over C,E,T,P,AF: entidades de dominio — representam os objetos manipulados
+    Note over C: entidades de dominio — representam os objetos manipulados (C, P, T, E, AF)
 
 ```
 
