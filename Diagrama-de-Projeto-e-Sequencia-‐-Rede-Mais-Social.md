@@ -14,7 +14,7 @@
 
 ***
 
-<img width="1417" height="976" alt="Captura de Tela 2025-11-11 às 10 57 11" src="https://github.com/user-attachments/assets/5993a66b-4d86-49e0-b88a-d34e183b299b" />
+<img width="1342" height="885" alt="image" src="https://github.com/user-attachments/assets/f06f8ca6-997e-40df-aa70-241f0ff09606" />
 
 ***
 
