@@ -96,31 +96,14 @@ sequenceDiagram
     end
 
     %% ===== notas =====
-    note over UI
-        fronteira: telas e formularios que recebem os estimulos do usuario
-    end
-    note over CA
-        controller: aplica regras e orquestra chamadas para collections
-    end
-    note over CE
-        controller email: lida com envio e validacao de tokens
-    end
-    note over ColCand
-        colecao candidatos: persiste e busca dados de identificacao
-    end
-    note over ColPerf
-        colecao perfis: guarda habilidades/interesses
-    end
-    note over ColTerm
-        colecao termos: armazena termos de compromisso e aceite
-    end
-    note over ColEmail
-        colecao emailvalidacao: registra tokens e envios
-    end
-    note over ColAfil
-        colecao afiliacoes: controla status (pendente/aprovado/rejeitado)
-    end
-
+    Note over UI: fronteira: telas e formularios que recebem os estimulos do usuario
+    Note over CA: controller: aplica regras e orquestra chamadas para collections
+    Note over CE: controller email: lida com envio e validacao de tokens
+    Note over ColCand: colecao candidatos: persiste e busca dados de identificacao
+    Note over ColPerf: colecao perfis: guarda habilidades/interesses
+    Note over ColTerm: colecao termos: armazena termos de compromisso e aceite
+    Note over ColEmail: colecao emailvalidacao: registra tokens e envios
+    Note over ColAfil: colecao afiliacoes: controla status (pendente/aprovado/rejeitado)
 
 ```
 
