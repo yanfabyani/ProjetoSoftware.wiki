@@ -16,8 +16,8 @@
 
 ```mermaid
 sequenceDiagram
-    %% ===== fluxo principal — solicitacao de afiliacao (fronteira, controllers e collections) =====
-    %% fronteira recebe os estimulos; controllers executam logica; collections persistem/consultam
+    %% ===== fluxo principal — solicitacao de afiliacao =====
+    %% fronteira recebe os estimulos; controllers executam logica; collections persistem
 
     actor A as Candidato (ator)
     participant UI as Fronteira:InterfaceSistema
@@ -96,9 +96,31 @@ sequenceDiagram
     end
 
     %% ===== notas =====
-    note over UI: fronteira: telas/formularios que recebem os estimulos do usuario
-    note over CA,CE: controllers: regra de negocio e orquestracao
-    note over ColCand,ColPerf,ColTerm,ColEmail,ColAfil: collections: persistencia/consulta das entidades
+    note over UI
+        fronteira: telas e formularios que recebem os estimulos do usuario
+    end
+    note over CA
+        controller: aplica regras e orquestra chamadas para collections
+    end
+    note over CE
+        controller email: lida com envio e validacao de tokens
+    end
+    note over ColCand
+        colecao candidatos: persiste e busca dados de identificacao
+    end
+    note over ColPerf
+        colecao perfis: guarda habilidades/interesses
+    end
+    note over ColTerm
+        colecao termos: armazena termos de compromisso e aceite
+    end
+    note over ColEmail
+        colecao emailvalidacao: registra tokens e envios
+    end
+    note over ColAfil
+        colecao afiliacoes: controla status (pendente/aprovado/rejeitado)
+    end
+
 
 ```
 
