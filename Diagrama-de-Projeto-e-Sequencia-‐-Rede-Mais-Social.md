@@ -16,7 +16,7 @@
 
 ***
 
-/Users/fabyaniyan/QUARTO SEMESTRE 4.8/PROJETO DE SOFTWARE/corrigidos/diagrama sequencia horizontal.pdf
+<img width="1417" height="976" alt="Captura de Tela 2025-11-11 às 10 57 11" src="https://github.com/user-attachments/assets/5993a66b-4d86-49e0-b88a-d34e183b299b" />
 
 ***
 
