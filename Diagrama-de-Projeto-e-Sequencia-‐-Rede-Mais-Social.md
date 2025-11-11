@@ -15,7 +15,8 @@
 ### Diagrama de Sequencia - UC002 - Solicita Afiliação
 
 ***
-![diagrama sequencia horizontal](url)
+
+/Users/fabyaniyan/QUARTO SEMESTRE 4.8/PROJETO DE SOFTWARE/corrigidos/diagrama sequencia horizontal.pdf
 
 ***
 
