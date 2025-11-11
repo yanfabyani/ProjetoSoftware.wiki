@@ -91,15 +91,6 @@ sequenceDiagram
     end
     CA-->>UI: exibir resultado ao usuario
 
-    %% ===== notas =====
-    Note over UI: fronteira — telas/formularios que recebem os estimulos do usuario
-    Note over CA: controller de afiliacao — aplica regras e orquestra chamadas
-    Note over CE: controller de email — gera e valida tokens
-    Note over CCand: collection candidatos — CRUD e busca por contato
-    Note over CPerf: collection perfis — armazena habilidades/interesses
-    Note over CAfil: collection afiliacoes — controla status pendente/aprovado/rejeitado
-    Note over C: entidades de dominio — representam os objetos manipulados (C, P, T, E, AF)
-
 ```
 
 ***
