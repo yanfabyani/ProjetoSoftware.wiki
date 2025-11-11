@@ -5,10 +5,10 @@
 
 ***
 - Completo:
-<img width="1369" height="952" alt="image" src="https://github.com/user-attachments/assets/e69b6c93-840e-450e-b0d8-e4fc0fcc249e" />
+<img width="1386" height="949" alt="Captura de Tela 2025-11-11 às 12 22 25" src="https://github.com/user-attachments/assets/faab63cf-ffc7-4f9d-93ea-7b8e943e563d" />
 
 - Simplificado:
-<img width="1004" height="952" alt="image" src="https://github.com/user-attachments/assets/3c4a489e-4fda-4afe-9931-af7a01584c44" />
+<img width="1342" height="885" alt="Captura de Tela 2025-11-11 às 12 25 51" src="https://github.com/user-attachments/assets/e08da39b-684b-43d2-9640-a90c9655e98c" />
 
 ***
 
