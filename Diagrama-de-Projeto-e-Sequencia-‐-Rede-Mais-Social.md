@@ -16,8 +16,7 @@
 
 ```mermaid
 sequenceDiagram
-    title FLUXO PRINCIPAL — SOLICITACAO DE AFILIACAO
-    %% fronteira recebe estimulos; controllers aplicam logica; collections persistem entidades
+    title FLUXO PRINCIPAL — SOLICITACAO DE AFILIACAO (getters/setters)
 
     actor A as Candidato (ator)
     participant UI as Fronteira:InterfaceSistema
@@ -26,70 +25,77 @@ sequenceDiagram
     participant CCand as CollectionCandidatos
     participant CPerf as CollectionPerfis
     participant CAfil as CollectionAfiliacoes
+    participant CTerm as CollectionTermos
+    participant CEmail as CollectionEmailsValidacao
     participant C as Candidato
     participant P as Perfil
     participant T as TermoCompromisso
     participant E as EmailValidacao
     participant AF as Afiliacao
 
-    %% ===== identificacao =====
+    %% ===== identificacao (get/set) =====
     A->>UI: abrirFormularioIdentificacao()
-    UI->>CA: validarIdentificacao(form)
-    CA->>CCand: localizarPorContato(email, cpfOuCnpj)
-    alt encontrado
-        CCand-->>CA: retorna entidade Candidato
-        CA->>C: atualizarDados()
-    else novo
-        CA->>CCand: criar(Candidato)
-        CCand-->>CA: retorna novo Candidato
-    end
-    CA-->>UI: candidato carregado
+    UI->>CA: setIdentificacao(form)
+    CA->>CCand: getByContato(email, cpfOuCnpj)          %% getter da collection
+    CCand-->>CA: candidato
+    CA->>C: setDados(form)                               %% setter na entidade
+    CA->>CCand: set(candidato)                           %% persiste (upsert)
+    CA-->>UI: identificacao ok
 
-    %% ===== perfil =====
+    %% ===== perfil (get/set) =====
     UI->>A: abrirFormularioPerfil()
     A->>UI: preencher habilidades/interesses
-    UI->>CA: salvarPerfil()
-    CA->>CPerf: salvar(Perfil)
-    CPerf-->>CA: confirma persistencia
+    UI->>CA: setPerfil(formPerfil)
+    CA->>CPerf: getByCandidato(idCandidato)              %% getter
+    CPerf-->>CA: perfil
+    CA->>P: setHabilidadesInteresses(lista)
+    CA->>CPerf: set(perfil)                               %% persiste
     CA-->>UI: perfil salvo
 
-    %% ===== termo de compromisso =====
-    UI->>CA: obterTermoAtual()
-    CA->>T: buscarTermoAtual()
+    %% ===== termo (get/set) =====
+    UI->>CA: getTermoAtual()
+    CA->>CTerm: getAtual()                                %% getter
+    CTerm-->>CA: termo
     CA-->>UI: termo exibido
-    UI->>A: exibirTermoCompromisso()
     A->>UI: aceitar termo
-    UI->>CA: registrarAceite()
-    CA->>T: registrarAceite(idCandidato)
+    UI->>CA: setAceite(idCandidato)
+    CA->>CTerm: setAceite(idCandidato)                    %% registra aceite
 
-    %% ===== email de verificacao =====
-    UI->>CE: enviarEmailValidacao(email)
-    CE->>E: gerarToken()
-    E-->>CE: token criado
+    %% ===== email (get/set) =====
+    UI->>CE: setEmailValidacao(email)
+    CE->>CEmail: setToken(email)                          %% gera e registra envio
+    CEmail-->>CE: token
     CE-->>UI: email enviado
 
-    %% ===== afiliacao inicial =====
-    UI->>CA: criarAfiliacao("PENDENTE")
-    CA->>CAfil: salvar(Afiliacao)
-    CAfil-->>CA: confirma persistencia
+    %% ===== afiliacao inicial (get/set) =====
+    UI->>CA: setAfiliacao(idCandidato,"PENDENTE")
+    CA->>CAfil: getByCandidato(idCandidato)               %% getter
+    CAfil-->>CA: afiliacao
+    CA->>AF: setStatus("PENDENTE")
+    CA->>CAfil: set(afiliacao)                            %% persiste
     CA-->>UI: status pendente criado
 
-    %% ===== verificacao de token =====
+    %% ===== verificacao de token (mantem alt apenas para resultado do token) =====
     A->>UI: acessarLink(token)
-    UI->>CE: validarToken(token)
-    CE->>E: conferirValidade(token)
+    UI->>CE: getValidacao(token)
+    CE->>CEmail: getValido(token)                          %% getter
     alt token valido
-        E-->>CE: token valido
-        CE-->>CA: validacao confirmada
-        CA->>CAfil: atualizarStatus("APROVADO")
-        CAfil-->>CA: status atualizado
+        CEmail-->>CE: valido
+        CE-->>CA: validado
+        CA->>CAfil: getByCandidato(idCandidato)
+        CAfil-->>CA: afiliacao
+        CA->>AF: setStatus("APROVADO")
+        CA->>CAfil: set(afiliacao)
+        CA-->>UI: afiliacao aprovada
     else token invalido
-        E-->>CE: token expirado/invalido
-        CE-->>CA: erro de validacao
-        CA->>CAfil: atualizarStatus("REJEITADO")
-        CAfil-->>CA: status atualizado
+        CEmail-->>CE: invalido
+        CE-->>CA: erro
+        CA->>CAfil: getByCandidato(idCandidato)
+        CAfil-->>CA: afiliacao
+        CA->>AF: setStatus("REJEITADO")
+        CA->>CAfil: set(afiliacao)
+        CA-->>UI: afiliacao rejeitada
     end
-    CA-->>UI: exibir resultado ao usuario
 
 ```
 
