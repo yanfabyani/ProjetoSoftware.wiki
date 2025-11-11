@@ -16,94 +16,89 @@
 
 ```mermaid
 sequenceDiagram
-    %% ===== fluxo principal — solicitacao de afiliacao =====
-    %% fronteira recebe os estimulos; controllers executam logica; collections persistem
+    title FLUXO PRINCIPAL — SOLICITACAO DE AFILIACAO
+    %% fronteira recebe estimulos; controllers aplicam logica; collections persistem entidades
 
     actor A as Candidato (ator)
     participant UI as Fronteira:InterfaceSistema
     participant CA as ControllerAfiliacao
     participant CE as ControllerEmail
-    participant ColCand as Candidatos{colecao}
-    participant ColPerf as Perfis{colecao}
-    participant ColTerm as Termos{colecao}
-    participant ColEmail as EmailsValidacao{colecao}
-    participant ColAfil as Afiliacoes{colecao}
+    participant CCand as CollectionCandidatos
+    participant CPerf as CollectionPerfis
+    participant CAfil as CollectionAfiliacoes
+    participant C as Candidato
+    participant P as Perfil
+    participant T as TermoCompromisso
+    participant E as EmailValidacao
+    participant AF as Afiliacao
 
     %% ===== identificacao =====
     A->>UI: abrirFormularioIdentificacao()
     UI->>CA: validarIdentificacao(form)
-    alt dados validos
-        CA->>ColCand: localizarPorContato(email, cpfOuCnpj)
-        alt candidato encontrado
-            CA->>ColCand: atualizarDados(candidato)
-            CA-->>UI: candidato atualizado
-        else novo candidato
-            CA->>ColCand: criar(candidato)
-            CA-->>UI: candidato criado
-        end
-    else dados invalidos
-        UI-->>A: exibir erros de campo
+    CA->>CCand: localizarPorContato(email, cpfOuCnpj)
+    alt encontrado
+        CCand-->>CA: retorna entidade Candidato
+        CA->>C: atualizarDados()
+    else novo
+        CA->>CCand: criar(Candidato)
+        CCand-->>CA: retorna novo Candidato
     end
+    CA-->>UI: candidato carregado
 
-    %% ===== perfil (colecao) =====
+    %% ===== perfil =====
     UI->>A: abrirFormularioPerfil()
-    A->>UI: preencher habilidades/interesses (lista)
-    UI->>CA: validarPerfil(form)
-    alt dados validos
-        loop para cada item em perfis
-            CA->>ColPerf: salvarOuAtualizar(item)
-        end
-        CA-->>UI: perfis persistidos
-    else erros
-        UI-->>A: exibir erros de campo
-    end
+    A->>UI: preencher habilidades/interesses
+    UI->>CA: salvarPerfil()
+    CA->>CPerf: salvar(Perfil)
+    CPerf-->>CA: confirma persistencia
+    CA-->>UI: perfil salvo
 
     %% ===== termo de compromisso =====
     UI->>CA: obterTermoAtual()
-    CA->>ColTerm: buscarTermoAtual()
-    CA-->>UI: termoCompromisso
+    CA->>T: buscarTermoAtual()
+    CA-->>UI: termo exibido
     UI->>A: exibirTermoCompromisso()
-    A->>UI: aceitar
-    UI->>CA: registrarAceite(idCandidato)
-    CA->>ColTerm: registrarAceite(idCandidato)
+    A->>UI: aceitar termo
+    UI->>CA: registrarAceite()
+    CA->>T: registrarAceite(idCandidato)
 
     %% ===== email de verificacao =====
-    loop ate 3 tentativas
-        UI->>CE: dispararEmailVerificacao(email)
-        CE->>ColEmail: gerarTokenRegistrarEnvio(email)
-        CE-->>UI: email enviado
-    end
-    opt email enviado
-        UI-->>A: mostrarMensagemConfirmacaoEmail()
-    end
+    UI->>CE: enviarEmailValidacao(email)
+    CE->>E: gerarToken()
+    E-->>CE: token criado
+    CE-->>UI: email enviado
 
     %% ===== afiliacao inicial =====
-    UI->>CA: alterarStatusAfiliacao(idCandidato,"PENDENTE")
-    CA->>ColAfil: upsertStatus(idCandidato,"PENDENTE")
+    UI->>CA: criarAfiliacao("PENDENTE")
+    CA->>CAfil: salvar(Afiliacao)
+    CAfil-->>CA: confirma persistencia
+    CA-->>UI: status pendente criado
 
     %% ===== verificacao de token =====
     A->>UI: acessarLink(token)
-    UI->>CE: conferirTokenValido(token)
-    CE->>ColEmail: validarToken(token)
+    UI->>CE: validarToken(token)
+    CE->>E: conferirValidade(token)
     alt token valido
-        CE-->>UI: ok
-        UI->>CA: alterarStatusAfiliacao(idCandidato,"APROVADO")
-        CA->>ColAfil: atualizarStatus(idCandidato,"APROVADO")
-    else token invalido ou expirado
-        CE-->>UI: invalido
-        UI->>CA: alterarStatusAfiliacao(idCandidato,"REJEITADO")
-        CA->>ColAfil: atualizarStatus(idCandidato,"REJEITADO")
+        E-->>CE: token valido
+        CE-->>CA: validacao confirmada
+        CA->>CAfil: atualizarStatus("APROVADO")
+        CAfil-->>CA: status atualizado
+    else token invalido
+        E-->>CE: token expirado/invalido
+        CE-->>CA: erro de validacao
+        CA->>CAfil: atualizarStatus("REJEITADO")
+        CAfil-->>CA: status atualizado
     end
+    CA-->>UI: exibir resultado ao usuario
 
     %% ===== notas =====
-    Note over UI: fronteira: telas e formularios que recebem os estimulos do usuario
-    Note over CA: controller: aplica regras e orquestra chamadas para collections
-    Note over CE: controller email: lida com envio e validacao de tokens
-    Note over ColCand: colecao candidatos: persiste e busca dados de identificacao
-    Note over ColPerf: colecao perfis: guarda habilidades/interesses
-    Note over ColTerm: colecao termos: armazena termos de compromisso e aceite
-    Note over ColEmail: colecao emailvalidacao: registra tokens e envios
-    Note over ColAfil: colecao afiliacoes: controla status (pendente/aprovado/rejeitado)
+    Note over UI: fronteira — telas/formularios que recebem os estimulos do usuario
+    Note over CA: controller de afiliacao — aplica regras e orquestra chamadas
+    Note over CE: controller de email — gera e valida tokens
+    Note over CCand: collection candidatos — CRUD e busca por contato
+    Note over CPerf: collection perfis — armazena habilidades/interesses
+    Note over CAfil: collection afiliacoes — controla status pendente/aprovado/rejeitado
+    Note over C,E,T,P,AF: entidades de dominio — representam os objetos manipulados
 
 ```
 
