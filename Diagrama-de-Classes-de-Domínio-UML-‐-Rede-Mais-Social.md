@@ -37,6 +37,6 @@
 <img width="781" height="352" alt="Captura de Tela 2025-10-29 às 22 33 00" src="https://github.com/user-attachments/assets/2d3f0cdb-988c-46cc-9bab-ed783f6d0b52" />
 
 - Diagrama final revisado e corrigido:
-<img width="1335" height="979" alt="image" src="https://github.com/user-attachments/assets/d64bfbac-c1c9-42a1-a625-6bcb6b545955" />
+<img width="788" height="854" alt="image" src="https://github.com/user-attachments/assets/20f22b72-b082-460f-aafa-b5dff1e232af" />
 
 ***
