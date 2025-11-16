@@ -1,8 +1,4 @@
-### Caso de uso da implementação - UC002 - Solicitar Afiliação
-
-# Rede Mais Social – Caso de Uso 1: Solicitação de Afiliação (UC002)
-
-Fluxo completo de solicitação de afiliação à plataforma Rede Mais Social, incluindo identificação do candidato, definição de perfil, aceite do termo de compromisso e validação de e-mail.
+# Rede Mais Social – Implementação Caso de Uso 1: Solicitação de Afiliação (UC002)
 
 ## Tecnologias Utilizadas
 
@@ -32,14 +28,14 @@ com.example.demo/
 
 ## 1. Tela Inicial (`/afiliacao`)
 
-- Apresenta informações sobre como funciona a afiliação.
+- Apresenta informações sobre como funciona a afiliação.  
 - Usuário inicia o processo clicando em *"Solicitar Afiliação"*.
 
 ---
 
 ## 2. Formulário de Identificação (`/afiliacao/solicitar`)
 
-Nesta etapa o sistema coleta os dados pessoais do candidato:
+O sistema coleta os dados pessoais do candidato:
 
 - E-mail  
 - CPF ou CNPJ  
@@ -47,15 +43,13 @@ Nesta etapa o sistema coleta os dados pessoais do candidato:
 - Sexo  
 - Data de nascimento  
 - Nacionalidade  
-- Endereço completo (rua, número, bairro, estado, CEP)  
+- Endereço (rua, número, bairro, estado, CEP)  
 - Profissão  
 
-Validações realizadas:
+Validações:
 
-- CPF/CNPJ válido  
 - E-mail não cadastrado anteriormente  
 - Todos os campos obrigatórios  
-- Idade mínima: 18 anos  
 
 Caso a validação falhe, o usuário permanece na mesma tela com mensagem de erro.
 
@@ -79,12 +73,12 @@ Validações:
 
 ## 4. Termo de Compromisso (`/afiliacao/termo`)
 
-- O sistema exibe o Termo de Compromisso.
+- O sistema exibe o Termo de Compromisso.  
 - O candidato deve marcar que **concorda** com o termo.
 
 Caso o termo não seja aceito:
 
-- A solicitação é interrompida.
+- A solicitação é interrompida.  
 - O status da afiliação é definido como `BLOQUEADO`.
 
 ---
@@ -93,7 +87,7 @@ Caso o termo não seja aceito:
 
 Após o aceite do termo:
 
-- Cria-se um registro na tabela `afiliacao`.
+- Cria-se um registro na tabela `afiliacao`.  
 - O status inicial é definido como:
 
 ```
@@ -101,8 +95,8 @@ AGUARDANDO_VALIDACAO
 ```
 
 - O sistema identifica se o documento é:
-  - CPF → Pessoa Física (VoluntarioPF)
-  - CNPJ → Pessoa Jurídica (VoluntarioPJ)
+  - CPF → Pessoa Física (VoluntarioPF)  
+  - CNPJ → Pessoa Jurídica (VoluntarioPJ)  
 
 ---
 
@@ -122,14 +116,56 @@ A tela `/afiliacao/confirmacao-email` informa que o e-mail foi enviado com suces
 O sistema:
 
 1. Localiza o token  
-2. Verifica validade (24 horas)  
+2. Verifica a validade (24 horas)  
 3. Atualiza o status da afiliação para:
 
 ```
 AGUARDANDO_APROVACAO
 ```
 
-Fluxo concluído com sucesso.
+4. Redireciona o usuário para a etapa de criação de senha.
+
+---
+
+## 8. Criação da Senha (`/auth/cadastro`)
+
+Após validar o e-mail, o candidato é direcionado para a tela de criação de senha:
+
+- Definição da senha  
+- Confirmação da senha  
+
+Ao concluir:
+
+- Uma `ContaAcesso` é criada e vinculada ao voluntário.  
+- O usuário é direcionado para a tela de login.
+
+---
+
+## 9. Tela de Login (`/auth/login`)
+
+O usuário informa:
+
+- E-mail  
+- Senha criada na etapa anterior  
+
+Em caso de sucesso, é autenticado e redirecionado para a tela de status da afiliação.
+
+---
+
+## 10. Tela de Status da Solicitação (Pós-login)
+
+Após o login, o usuário visualiza uma tela de acompanhamento da afiliação.
+
+- Texto informando que a solicitação foi recebida e está em análise pela equipe da Rede Mais Social.  
+- Informação de que as atualizações serão enviadas para o e-mail do candidato (exibindo o e-mail cadastrado em negrito).   
+
+Enquanto a afiliação estiver em análise, o status permanece como:
+
+```
+AGUARDANDO_APROVACAO
+```
+
+e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
@@ -148,7 +184,7 @@ Fluxo concluído com sucesso.
    Realiza operações no banco de dados.
 
 5. **Domain (Entidades)**  
-   Representam objetos como Candidato, Perfil, Afiliação, etc.
+   Representam objetos como Candidato, Perfil, Afiliação, ContaAcesso etc.
 
 ---
 
@@ -170,55 +206,15 @@ Fluxo concluído com sucesso.
 - CPF/CNPJ não pode estar já afiliado  
 - Token expira em 24h  
 - Termo deve ser aceito obrigatoriamente  
-- Voluntário PJ deve ter representante legal (futuro fluxo)  
+- Voluntário PJ deve ter representante legal (fluxo futuro)  
 - Idade mínima de 18 anos  
+- A senha só pode ser criada após a validação do e-mail  
+- Apenas usuários autenticados visualizam a tela de status pós-login  
 
 ---
 
 # Observações Importantes
 
 - Tokens são registrados no banco com data de expiração automática.  
-- O sistema já realiza validação de duplicidade de e-mail e CPF/CNPJ.  
-- A escolha entre PF e PJ é feita automaticamente pelo tamanho do documento.  
-
----
-
-# Troubleshooting
-
-## Erro: `"Access denied for user 'root'@'localhost'"`
-
-Motivo: credenciais MySQL incorretas.
-
-### Soluções:
-
-**Variáveis de ambiente:**
-```bash
-export DB_USERNAME=seu_usuario
-export DB_PASSWORD=sua_senha
-```
-
-**Ou editar diretamente o application.yaml:**
-```yaml
-spring:
-  datasource:
-    username: seu_usuario
-    password: sua_senha
-```
-
-**Testar conexão:**
-```bash
-mysql -u seu_usuario -p
-```
-
-**Criar banco:**
-```sql
-CREATE DATABASE rede_mais_social;
-```
-
----
-
-## Erro: `"MySQLDialect does not need to be specified"`
-
-Esse aviso é normal. O Hibernate detecta automaticamente o dialeto.
-
---- 
+- A criação da senha acontece **somente** depois da validação do e-mail.  
+- Após o login, a tela principal informa claramente o status atual da solicitação e orienta o usuário a acompanhar seu e-mail para futuras atualizações.  
