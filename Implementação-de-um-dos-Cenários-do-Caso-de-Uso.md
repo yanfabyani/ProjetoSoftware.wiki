@@ -4,7 +4,7 @@
 
 ***
 
-###  Tecnologias Utilizadas
+### Tecnologias Utilizadas
 
 - Java 21  
 - Spring Boot 3.5.7  
@@ -13,7 +13,7 @@
 - Thymeleaf  
 - Spring Mail  
 
-###  Estrutura do Caso de Uso
+### Estrutura do Caso de Uso
 
 O fluxo do caso de uso UC002 é implementado através das telas, controladores, entidades e repositórios ligados ao módulo de afiliação:
 
@@ -21,14 +21,14 @@ O fluxo do caso de uso UC002 é implementado através das telas, controladores, 
 demo/
 ├── boundary/         # Formulários (DTOs) usados nas telas
 ├── web/              # Controllers Web (rotas e páginas)
-├── controller/       # ControllerAfiliacao (regras de negócio)
+├── controller/       # ControllerAfiliacao e ControllerEmail
 ├── domain/           # Entidades vinculadas à afiliação
 └── repository/       # Acesso às tabelas via JPA
 ```
 
 ---
 
-## #  Fluxo Completo do Caso de Uso UC002
+## # Fluxo Completo do Caso de Uso UC002
 
 ### • **1. Tela Inicial (`/afiliacao`)**
 
@@ -106,10 +106,22 @@ AGUARDANDO_VALIDACAO
 
 ### • **6. Envio de E-mail de Validação**
 
-O sistema envia automaticamente um e-mail contendo:
+Nesta etapa o sistema aciona o **ControllerEmail**:
 
-- Link para validação  
-- Token seguro com validade de 24h  
+```
+controllerEmail.dispararEmailVerificacao(email, baseUrl)
+```
+
+Esse controlador:
+
+- Invalida tokens anteriores  
+- Gera novo token com validade de 24h  
+- Registra o token em `EmailValidacao`  
+- Envia e-mail com o link de confirmação:
+
+```
+/afiliacao/validar-email?token=XYZ
+```
 
 A tela `/afiliacao/confirmacao-email` informa que o e-mail foi enviado com sucesso.
 
@@ -117,31 +129,42 @@ A tela `/afiliacao/confirmacao-email` informa que o e-mail foi enviado com suces
 
 ### • **7. Validação do E-mail (`/afiliacao/validar-email?token=...`)**
 
-O sistema:
+Quando o usuário clica no link recebido por e-mail, o sistema:
 
-1. Localiza o token  
-2. Verifica a validade (24 horas)  
+1. Localiza o token via **ControllerEmail**
+2. Verifica validade com:
+
+```
+controllerEmail.conferirTokenValido(token)
+```
+
 3. Atualiza o status da afiliação para:
 
 ```
 AGUARDANDO_APROVACAO
 ```
 
-4. Redireciona o usuário para a etapa de criação de senha.
+4. Marca o token como utilizado:
+
+```
+controllerEmail.marcarTokenComoUtilizado(token)
+```
+
+5. Redireciona para a criação da senha.
 
 ---
 
 ### • **8. Criação da Senha (`/auth/cadastro`)**
 
-Após validar o e-mail, o candidato é direcionado para a tela de criação de senha:
+Após validar o e-mail, o candidato é direcionado para criar sua senha de acesso.
 
 - Definição da senha  
 - Confirmação da senha  
 
 Ao concluir:
 
-- Uma `ContaAcesso` é criada e vinculada ao voluntário.  
-- O usuário é direcionado para a tela de login.
+- Uma `ContaAcesso` é criada e vinculada à `Pessoa`  
+- O usuário é redirecionado para o login
 
 ---
 
@@ -150,36 +173,111 @@ Ao concluir:
 O usuário informa:
 
 - E-mail  
-- Senha criada na etapa anterior  
+- Senha criada anteriormente  
 
-Em caso de sucesso, é autenticado e redirecionado para a tela de status da afiliação.
+Após autenticação, é redirecionado à tela principal do candidato.
 
 ---
 
 ### • **10. Tela de Status da Solicitação (Pós-login)**
 
-Após o login, o usuário visualiza uma tela de acompanhamento da afiliação.
+Após o login, o usuário visualiza uma tela de acompanhamento da afiliação:
 
-- Texto informando que a solicitação foi recebida e está em análise pela equipe da Rede Mais Social.  
-- Informação de que as atualizações serão enviadas para o e-mail do candidato (exibindo o e-mail cadastrado em negrito).   
-
-Enquanto a afiliação estiver em análise, o status permanece como:
+- Mensagem informando que a solicitação foi recebida  
+- Painel exibindo o status atual:
 
 ```
 AGUARDANDO_APROVACAO
 ```
 
-e essa tela é a principal referência do usuário para acompanhar o processo.
+- Aviso de que as atualizações serão enviadas ao e-mail cadastrado  
+- Botões:
+  - **Voltar para início**
+  - **Sair**
+
+Essa tela permanece até que a equipe aprove ou rejeite a afiliação (UC003).
 
 ---
 
-###  Fluxo de Dados
+### Fluxo de Dados
 
 1. **Boundary (Formulários Thymeleaf)**  
 2. **Web Controller (camada web)**  
 3. **Controller de Negócio (ControllerAfiliacao)**  
-4. **Repository (Spring Data JPA)**  
-5. **Domain (Entidades)**  
+4. **Controller de E-mail (ControllerEmail)**  
+5. **Repository (Spring Data JPA)**  
+6. **Domain (Entidades)**  
+
+---
+
+### ControllerEmail (Serviço de Envio e Validação de E-mail)
+
+O `ControllerEmail` é o serviço responsável por todo o fluxo relacionado ao envio e ao controle de tokens usados na validação de e-mail e na recuperação de senha.
+
+Ele atua diretamente nos passos **6** e **7** do UC002.
+
+---
+
+### • **1. Disparo de E-mail de Validação**
+
+Chamado no passo 6:
+
+```
+controllerEmail.dispararEmailVerificacao(email, baseUrl)
+```
+
+Responsabilidades:
+
+- Verificar se o e-mail existe  
+- Inutilizar tokens antigos  
+- Gerar novo token com validade de 24h  
+- Registrar envio em `EmailValidacao`  
+- Disparar o e-mail para o candidato  
+
+---
+
+### • **2. Verificação de Token**
+
+Chamado no passo 7:
+
+```
+controllerEmail.conferirTokenValido(token)
+```
+
+- Verifica existência do token  
+- Verifica validade (24h)  
+- Permite seguir para criação de senha  
+
+---
+
+### • **3. Marcar Token como Utilizado**
+
+Após validação:
+
+```
+controllerEmail.marcarTokenComoUtilizado(token)
+```
+
+- Impede que o mesmo link seja usado duas vezes  
+- Ajuda a garantir segurança durante o fluxo  
+
+---
+
+### • **4. Disparo de E-mail de Recuperação de Senha**
+
+Esse mesmo serviço também lida com o fluxo de recuperação de senha:
+
+```
+controllerEmail.enviarEmailRecuperacaoSenha(email, token, baseUrl, nome)
+```
+
+- Invalida tokens anteriores  
+- Gera novo token  
+- Envia link de redefinição:
+
+```
+/auth/redefinir-senha?token=XYZ
+```
 
 ---
 
@@ -193,7 +291,7 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
-###  Regras de Negócio do UC002
+### Regras de Negócio do UC002
 
 - CPF com 11 dígitos → PF  
 - CNPJ com 14 dígitos → PJ  
@@ -201,12 +299,15 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 - Token expira em 24h  
 - Termo obrigatório  
 - Idade mínima: 18 anos  
-- Apenas usuários autenticados veem o status pós-login  
+- Tokens são sempre únicos por pessoa  
+- A senha só pode ser criada após validação de e-mail  
+- Apenas autenticados visualizam o painel de status  
 
 ---
 
-###  Observações Importantes
+### Observações Importantes
 
 - Tokens possuem validade automática de 24h.  
-- A criação da senha ocorre somente após validar o e-mail.  
-- Após o login, o usuário vê sua tela de status e aguarda aprovação.  
+- Cada pessoa possui **apenas um token ativo** por vez.  
+- O ControllerEmail garante segurança e encadeamento correto entre as etapas.  
+- Após o login, o usuário vê seu status atual e aguarda aprovação.  
