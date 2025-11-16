@@ -31,14 +31,14 @@ com.example.demo/
 
 # Fluxo Completo do Caso de Uso UC002
 
-* 1. Tela Inicial (`/afiliacao`)
+** 1. Tela Inicial (`/afiliacao`)
 
 - Apresenta informações sobre como funciona a afiliação.  
 - Usuário inicia o processo clicando em *"Solicitar Afiliação"*.
 
 ---
 
-* 2. Formulário de Identificação (`/afiliacao/solicitar`)
+** 2. Formulário de Identificação (`/afiliacao/solicitar`)
 
 O sistema coleta os dados pessoais do candidato:
 
