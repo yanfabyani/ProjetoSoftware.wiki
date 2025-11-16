@@ -1,4 +1,9 @@
+
+***
+
 # Rede Mais Social – Implementação Caso de Uso 1: Solicitação de Afiliação (UC002)
+
+***
 
 ## Tecnologias Utilizadas
 
