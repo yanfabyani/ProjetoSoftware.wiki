@@ -15,7 +15,7 @@
 
 ### Estrutura do Caso de Uso
 
-O fluxo do caso de uso UC002 é implementado através das telas, controladores, entidades e repositórios ligados ao módulo de afiliação:
+O fluxo do caso de uso UC002 é implementado através das telas, contoladores, entidades e repositórios ligados ao módulo de afiliação:
 
 ```
 demo/
@@ -117,7 +117,7 @@ Esse controlador:
 - Invalida tokens anteriores  
 - Gera novo token com validade de 24h  
 - Registra o token em `EmailValidacao`  
-- Envia e-mail com o link de confirmação:
+- Envia e-mail com o link:
 
 ```
 /afiliacao/validar-email?token=XYZ
@@ -164,7 +164,7 @@ Após validar o e-mail, o candidato é direcionado para criar sua senha de acess
 Ao concluir:
 
 - Uma `ContaAcesso` é criada e vinculada à `Pessoa`  
-- O usuário é redirecionado para o login
+- O usuário é direcionado para o login
 
 ---
 
@@ -181,21 +181,18 @@ Após autenticação, é redirecionado à tela principal do candidato.
 
 ### • **10. Tela de Status da Solicitação (Pós-login)**
 
-Após o login, o usuário visualiza uma tela de acompanhamento da afiliação:
+Após o login, o usuário visualiza uma tela de acompanhamento da afiliação.
 
-- Mensagem informando que a solicitação foi recebida  
-- Painel exibindo o status atual:
+- Texto informando que a solicitação foi recebida e está em análise pela equipe da Rede Mais Social.  
+- Informação de que as atualizações serão enviadas para o e-mail do candidato (exibindo o e-mail cadastrado em **negrito**).  
+
+Enquanto a afiliação estiver em análise, o status permanece como:
 
 ```
 AGUARDANDO_APROVACAO
 ```
 
-- Aviso de que as atualizações serão enviadas ao e-mail cadastrado  
-- Botões:
-  - **Voltar para início**
-  - **Sair**
-
-Essa tela permanece até que a equipe aprove ou rejeite a afiliação (UC003).
+e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
@@ -210,7 +207,7 @@ Essa tela permanece até que a equipe aprove ou rejeite a afiliação (UC003).
 
 ---
 
-### ControllerEmail (Serviço de Envio e Validação de E-mail)
+## ControllerEmail (Serviço de Envio e Validação de E-mail)
 
 O `ControllerEmail` é o serviço responsável por todo o fluxo relacionado ao envio e ao controle de tokens usados na validação de e-mail e na recuperação de senha.
 
