@@ -18,7 +18,7 @@
 O fluxo do caso de uso UC002 é implementado através das telas, controladores, entidades e repositórios ligados ao módulo de afiliação:
 
 ```
-com.example.demo/
+demo/
 ├── boundary/         # Formulários (DTOs) usados nas telas
 ├── web/              # Controllers Web (rotas e páginas)
 ├── controller/       # ControllerAfiliacao (regras de negócio)
