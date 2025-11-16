@@ -163,7 +163,7 @@ Após validar o e-mail, o candidato é direcionado para criar sua senha de acess
 
 Ao concluir:
 
-- Uma `ContaAcesso` é criada e vinculada à `Pessoa`  
+- Uma `ContaAcesso` é criada e vinculada ao `Candidato`  
 - O usuário é direcionado para o login
 
 ---
