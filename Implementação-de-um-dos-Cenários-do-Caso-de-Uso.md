@@ -59,6 +59,8 @@ Validações:
 
 Caso a validação falhe, o usuário permanece na mesma tela com mensagem de erro.
 
+<img width="1662" height="1019" alt="image" src="https://github.com/user-attachments/assets/6111df5c-642b-4412-9ea5-983add2e9fbd" />
+
 ---
 
 ### • **3. Formulário de Perfil (`/afiliacao/perfil`)**
