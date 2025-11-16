@@ -28,7 +28,7 @@ demo/
 
 ---
 
-## # Fluxo Completo do Caso de Uso UC002
+### Fluxo Completo do Caso de Uso UC002
 
 ### • **1. Tela Inicial (`/afiliacao`)**
 
