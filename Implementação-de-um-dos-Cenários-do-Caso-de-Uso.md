@@ -31,14 +31,14 @@ com.example.demo/
 
 # Fluxo Completo do Caso de Uso UC002
 
-## 1. Tela Inicial (`/afiliacao`)
+* 1. Tela Inicial (`/afiliacao`)
 
 - Apresenta informações sobre como funciona a afiliação.  
 - Usuário inicia o processo clicando em *"Solicitar Afiliação"*.
 
 ---
 
-## 2. Formulário de Identificação (`/afiliacao/solicitar`)
+* 2. Formulário de Identificação (`/afiliacao/solicitar`)
 
 O sistema coleta os dados pessoais do candidato:
 
@@ -60,7 +60,7 @@ Caso a validação falhe, o usuário permanece na mesma tela com mensagem de err
 
 ---
 
-## 3. Formulário de Perfil (`/afiliacao/perfil`)
+* 3. Formulário de Perfil (`/afiliacao/perfil`)
 
 Após a identificação válida, o sistema coleta:
 
@@ -76,7 +76,7 @@ Validações:
 
 ---
 
-## 4. Termo de Compromisso (`/afiliacao/termo`)
+* 4. Termo de Compromisso (`/afiliacao/termo`)
 
 - O sistema exibe o Termo de Compromisso.  
 - O candidato deve marcar que **concorda** com o termo.
@@ -88,7 +88,7 @@ Caso o termo não seja aceito:
 
 ---
 
-## 5. Registro da Solicitação de Afiliação
+* 5. Registro da Solicitação de Afiliação
 
 Após o aceite do termo:
 
@@ -105,7 +105,7 @@ AGUARDANDO_VALIDACAO
 
 ---
 
-## 6. Envio de E-mail de Validação
+* 6. Envio de E-mail de Validação
 
 O sistema envia automaticamente um e-mail contendo:
 
@@ -116,7 +116,7 @@ A tela `/afiliacao/confirmacao-email` informa que o e-mail foi enviado com suces
 
 ---
 
-## 7. Validação do E-mail (`/afiliacao/validar-email?token=...`)
+* 7. Validação do E-mail (`/afiliacao/validar-email?token=...`)
 
 O sistema:
 
@@ -132,7 +132,7 @@ AGUARDANDO_APROVACAO
 
 ---
 
-## 8. Criação da Senha (`/auth/cadastro`)
+* 8. Criação da Senha (`/auth/cadastro`)
 
 Após validar o e-mail, o candidato é direcionado para a tela de criação de senha:
 
@@ -146,7 +146,7 @@ Ao concluir:
 
 ---
 
-## 9. Tela de Login (`/auth/login`)
+* 9. Tela de Login (`/auth/login`)
 
 O usuário informa:
 
@@ -157,7 +157,7 @@ Em caso de sucesso, é autenticado e redirecionado para a tela de status da afil
 
 ---
 
-## 10. Tela de Status da Solicitação (Pós-login)
+* 10. Tela de Status da Solicitação (Pós-login)
 
 Após o login, o usuário visualiza uma tela de acompanhamento da afiliação.
 
