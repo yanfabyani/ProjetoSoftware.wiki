@@ -179,6 +179,8 @@ O usuário informa:
 
 Após autenticação, é redirecionado à tela principal do candidato.
 
+<img width="1662" height="890" alt="image" src="https://github.com/user-attachments/assets/f62908b5-373c-46a8-be26-463766ef1449" />
+
 ---
 
 ### • **10. Tela de Status da Solicitação (Pós-login)**
