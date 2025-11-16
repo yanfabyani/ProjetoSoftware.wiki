@@ -1,10 +1,10 @@
 ***
 
-# Rede Mais Social – Implementação Caso de Uso 1: Solicitação de Afiliação (UC002)
+## Rede Mais Social – Implementação Caso de Uso 1: Solicitação de Afiliação (UC002)
 
 ***
 
-## Tecnologias Utilizadas
+###  Tecnologias Utilizadas
 
 - Java 21  
 - Spring Boot 3.5.7  
@@ -13,7 +13,7 @@
 - Thymeleaf  
 - Spring Mail  
 
-## Estrutura do Caso de Uso
+###  Estrutura do Caso de Uso
 
 O fluxo do caso de uso UC002 é implementado através das telas, controladores, entidades e repositórios ligados ao módulo de afiliação:
 
@@ -28,7 +28,7 @@ com.example.demo/
 
 ---
 
-# Fluxo Completo do Caso de Uso UC002
+## #  Fluxo Completo do Caso de Uso UC002
 
 ### • **1. Tela Inicial (`/afiliacao`)**
 
@@ -173,7 +173,7 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
-# Fluxo de Dados
+###  Fluxo de Dados
 
 1. **Boundary (Formulários Thymeleaf)**  
 2. **Web Controller (camada web)**  
@@ -183,7 +183,7 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
-# Status da Afiliação
+### Status da Afiliação
 
 - `AGUARDANDO_VALIDACAO`  
 - `AGUARDANDO_APROVACAO`  
@@ -193,7 +193,7 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
-# Regras de Negócio do UC002
+###  Regras de Negócio do UC002
 
 - CPF com 11 dígitos → PF  
 - CNPJ com 14 dígitos → PJ  
@@ -205,7 +205,7 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ---
 
-# Observações Importantes
+###  Observações Importantes
 
 - Tokens possuem validade automática de 24h.  
 - A criação da senha ocorre somente após validar o e-mail.  
