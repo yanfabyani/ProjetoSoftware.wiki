@@ -1,1 +1,1 @@
-### Caso de uso da implementação - 002 - Solicitar Afiliação
+### Caso de uso da implementação - UC002 - Solicitar Afiliação
