@@ -6,7 +6,7 @@
 
 ### Tecnologias Utilizadas
 
-- Java 8  
+- Java 21 
 - Spring Boot 3.5.7  
 - Spring Data JPA  
 - MySQL  
