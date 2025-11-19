@@ -137,11 +137,11 @@ As regras de negócio garantem integridade e segurança no cadastro.
 * Apresenta informações sobre o processo de afiliação.
 * Usuário clica em Solicitar Afiliação para iniciar.
 
-### <img width="1024" height="1024" alt="tela1" src="https://github.com/user-attachments/assets/3f92a076-cc03-4ddc-b4f8-a75e1cb45f68" />
+<img src="https://github.com/user-attachments/assets/3f92a076-cc03-4ddc-b4f8-a75e1cb45f68" alt="tela1" width="40%">
 
 ***
 
-== 2. Formulário de Identificação — /afiliacao/solicitar ==
+== 2. Formulário de Identificação ==
 * O sistema coleta:
 E-mail
 CPF ou CNPJ
@@ -157,92 +157,82 @@ CNPJ → Identificação PJ
 
 ***
 
-== 3A. Identificação PF — /afiliacao/identificacao-pf ==
+== 3A. Identificação PF ==
 (Usado apenas quando o documento é CPF)
 * Validações
 Todos os campos obrigatórios
 
-<img width="1024" height="1536" alt="tela10" src="https://github.com/user-attachments/assets/11941481-0cd3-4492-a74c-26b426dea2d4" />
+<img src="https://github.com/user-attachments/assets/11941481-0cd3-4492-a74c-26b426dea2d4" alt="tela10" width="40%">
 
 ***
 
-== 3B. Identificação PJ — /afiliacao/identificacao-pj ==
+== 3B. Identificação PJ ==
 (Usado apenas quando o documento é CNPJ)
-Entradas:
-Razão social
-CNPJ
-Endereço comercial
-Representante legal (nome, CPF, e-mail)
-=== Validações ===
+* Validações
 CNPJ válido
-CEP e UF válidos
 Todos os campos obrigatórios
-=== Saída ===
+*Saída
 → Avança para Documentos PJ
 
-<img width="1024" height="1536" alt="tela4" src="https://github.com/user-attachments/assets/ff478966-1390-4f23-94a9-d1752ff07223" />
+<img src="https://github.com/user-attachments/assets/7b0912bc-bd1c-4b93-93a8-e459900cd9fe" alt="tela12" width="40%">
 
 ***
 
-== 4. Documentos PJ — /afiliacao/documentos-pj ==
+== 4. Documentos PJ ==
 (Etapa obrigatória somente para CNPJ)
 Entradas:
 Upload das certidões negativas exigidas
-=== Validações ===
+* Validações
 Todas as certidões obrigatórias devem ser anexadas
-=== Saída ===
+* Saída
 → Avança para Perfil
 
-<img width="1024" height="1024" alt="tela5" src="https://github.com/user-attachments/assets/b631b1c5-295a-41ff-8aa4-50c960e20646" />
+<img src="https://github.com/user-attachments/assets/b631b1c5-295a-41ff-8aa4-50c960e20646" alt="tela5" width="40%">
 
 ***
 
-== 5. Formulário de Perfil — /afiliacao/perfil ==
+== 5. Formulário de Perfil ==
 (Para CPF → vem direto da Identificação PF)
 (Para CNPJ → chega após Documentos PJ)
-Entradas:
-Biografia
-Habilidades
-Interesses
-=== Validações ===
+*Validações
 Pelo menos 1 habilidade
 Pelo menos 1 interesse
-=== Saída ===
+* Saída
 → Avança para Termo de Compromisso
 
-<img width="1024" height="1536" alt="tela11" src="https://github.com/user-attachments/assets/9925ac16-d285-4596-a02e-adfa5c3aa8a1" />
+<img src="https://github.com/user-attachments/assets/9925ac16-d285-4596-a02e-adfa5c3aa8a1" alt="tela11" width="40%">
 
 ***
 
-== 6. Termo de Compromisso — /afiliacao/termo ==
+== 6. Termo de Compromisso ==
 O usuário deve ler e aceitar o termo.
-=== Regras ===
+* Regras
 Se recusar → processo encerrado, status permanece em RASCUNHO
 Se aceitar → segue para validação de e-mail
 
-<img width="1024" height="1024" alt="tela7" src="https://github.com/user-attachments/assets/be1fdf59-1f47-43c6-b07e-f1b47ba20ec8" />
+<img src="https://github.com/user-attachments/assets/be1fdf59-1f47-43c6-b07e-f1b47ba20ec8" alt="tela7" width="40%">
 
 ***
 
-== 7. Envio de E-mail de Validação — /afiliacao/confirmacao-email ==
-O sistema:
+== 7. Envio de E-mail de Validação ==
+* O sistema:
 Invalida tokens anteriores
 Gera token com validade de 24h
 Envia link de validação:
 Também oferece opção de reenviar ao e-mail.
 
-<img width="1024" height="1024" alt="tela8" src="https://github.com/user-attachments/assets/25bc2651-0700-4dfe-8303-10bb316da7af" />
+<img src="https://github.com/user-attachments/assets/25bc2651-0700-4dfe-8303-10bb316da7af" alt="tela8" width="40%">
 
 ***
 
-== 8. Validação do E-mail — /afiliacao/validar-email ==
-Ao clicar no link:
+== 8. Validação do E-mail ==
+* Ao clicar no link:
 Token é validado
 Status muda para AGUARDANDO_APROVACAO
 Token é marcado como utilizado
 Usuário é redirecionado para criar senha
 
-<img width="1024" height="1024" alt="tela9" src="https://github.com/user-attachments/assets/6f52a82a-729c-448a-b521-ae9bed5a32d9" />
+<img src="https://github.com/user-attachments/assets/6f52a82a-729c-448a-b521-ae9bed5a32d9" alt="tela9" width="40%">
 
 ***
 
