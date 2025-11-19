@@ -6,7 +6,7 @@
 ***
 
 - Completo:
-<img width="1386" height="949" alt="Captura de Tela 2025-11-11 às 12 22 25" src="https://github.com/user-attachments/assets/faab63cf-ffc7-4f9d-93ea-7b8e943e563d" />
+<img width="1275" height="981" alt="image" src="https://github.com/user-attachments/assets/b5d7d003-f778-4470-867b-97d2387bb48f" />
 
 ***
 
