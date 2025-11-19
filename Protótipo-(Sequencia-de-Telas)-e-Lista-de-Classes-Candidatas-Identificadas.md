@@ -221,7 +221,7 @@ Gera token com validade de 24h
 Envia link de validação:
 Também oferece opção de reenviar ao e-mail.
 
-<img src="https://github.com/user-attachments/assets/25bc2651-0700-4dfe-8303-10bb316da7af" alt="tela8" width="40%">
+<img src="https://github.com/user-attachments/assets/5d5f4225-0f4c-4988-a438-111a3ba11f5d" alt="tela13" width="40%">
 
 ***
 
