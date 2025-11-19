@@ -7,7 +7,7 @@
 
 - Primeira entrega:
 
-<img width="1624" height="1698" alt="image" src="https://github.com/user-attachments/assets/ae4809da-91a2-4e52-b07f-45d9a776e19a" />
+<img width="1369" height="952" alt="image" src="https://github.com/user-attachments/assets/e69b6c93-840e-450e-b0d8-e4fc0fcc249e" />
 
 ***
 
