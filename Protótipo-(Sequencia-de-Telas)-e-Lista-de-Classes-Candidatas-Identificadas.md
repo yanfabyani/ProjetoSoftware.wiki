@@ -145,21 +145,21 @@ As regras de negócio garantem integridade e segurança no cadastro.
 * O sistema coleta:
 E-mail
 CPF ou CNPJ
-=== Validações ===
+* Validações
 Formato do e-mail
 Formato do CPF/CNPJ
 Documento ou e-mail já cadastrados
-=== Saídas ===
+* Saídas
 CPF → Identificação PF
 CNPJ → Identificação PJ
 
-<img width="1024" height="1024" alt="tela2" src="https://github.com/user-attachments/assets/ffd1f661-aac8-46d7-9070-9fdf597b7330" />
+<img src="https://github.com/user-attachments/assets/ffd1f661-aac8-46d7-9070-9fdf597b7330" alt="tela2" width="40%">
 
 ***
 
 == 3A. Identificação PF — /afiliacao/identificacao-pf ==
 (Usado apenas quando o documento é CPF)
-=== Validações ===
+* Validações
 Todos os campos obrigatórios
 
 <img width="1024" height="1536" alt="tela10" src="https://github.com/user-attachments/assets/11941481-0cd3-4492-a74c-26b426dea2d4" />
