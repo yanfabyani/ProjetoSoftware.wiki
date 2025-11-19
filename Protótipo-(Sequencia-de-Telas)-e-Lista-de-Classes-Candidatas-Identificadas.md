@@ -137,7 +137,7 @@ As regras de negócio garantem integridade e segurança no cadastro.
 * Apresenta informações sobre o processo de afiliação.
 * Usuário clica em Solicitar Afiliação para iniciar.
 
-<img width="1024" height="1024" alt="tela1" src="https://github.com/user-attachments/assets/3f92a076-cc03-4ddc-b4f8-a75e1cb45f68" />
+### <img width="1024" height="1024" alt="tela1" src="https://github.com/user-attachments/assets/3f92a076-cc03-4ddc-b4f8-a75e1cb45f68" />
 
 ***
 
