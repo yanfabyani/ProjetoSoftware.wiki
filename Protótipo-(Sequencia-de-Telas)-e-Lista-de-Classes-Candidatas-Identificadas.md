@@ -133,43 +133,94 @@ As regras de negócio garantem integridade e segurança no cadastro.
 ***
 #### UC002 — Solicitar Afiliação
 
-- Tela 1 – Início (Identificação curta)
-Entradas: e-mail, CPF/CNPJ.
-Validações: formato, duplicidade (e-mail/CPF/CNPJ).
-* Saída: Se PF → Tela 2 (Identificação PF). Se PJ → Tela 2 (Identificação PJ).
-- Tela 2A – Identificação PF
-Entradas: nome, sexo, data nasc., nacionalidade, endereço (CEP/UF/Logradouro), profissão.
-Validações: obrigatórios, CEP/UF válidos, RN3 (antecedentes).
-* Saída: Tela 4 (Perfil).
-- Tela 2B – Identificação PJ
-Entradas: razão social, CNPJ, endereço comercial, representante legal (nome, CPF, e-mail).
-Validações: CNPJ, obrigatórios, CEP/UF, vínculo representante.
-* Saída: Tela 3 (Documentos PJ).
-- Tela 3 – Documentos PJ
-Entradas: upload Certidões Negativas (tipos exigidos).
-Validações: formato/tamanho e completude (todas obrigatórias) → Fluxo alternativo: bloquear avanço se faltar (FA: PJ sem certidões válidas).
-* Saída: Tela 4 (Perfil).
-- Tela 4 – Perfil/Habilidades
-Entradas: biografia, lista de habilidades e lista de interesses.
-Validações: ao menos 1 habilidade e 1 interesse.
-* Saída: Tela 5 (Termo).
-- Tela 5 – Termo de Compromisso
-Ação: Aceitar ou Recusar.
-Validações: aceite explícito.
-* Saída:
-– Aceitar: Tela 6 (Validação de E-mail).
-– Recusar: encerra (estado volta/permanece em RASCUNHO, sem usuário criado).
-- Tela 6 – Validação de E-mail
-Ação do sistema: enviar link com expiração 24h (RN2) e Reenviar.
-Status: AG_VALIDAÇÃO.
-* Saída: Tela 7 quando confirmado.
-- Tela 7 – E-mail Validado
-Ação: usuário clica no link.
-Status: muda para AG_APROVAÇÃO (aguardando aprovação).
-Fluxos alternativos visíveis nas telas:
-E-mail já cadastrado → orientar “recuperação”.
-Link expirado → Reenviar.
-Falha envio de e-mail → Log + Reenvio.
+== 1. Tela Inicial — /afiliacao ==
+Apresenta informações sobre o processo de afiliação.
+Usuário clica em Solicitar Afiliação para iniciar.
+== 2. Formulário de Identificação — /afiliacao/solicitar ==
+O sistema coleta:
+E-mail
+CPF ou CNPJ
+=== Validações ===
+Formato do e-mail
+Formato do CPF/CNPJ
+Documento ou e-mail já cadastrados
+=== Saídas ===
+CPF → Identificação PF
+CNPJ → Identificação PJ
+== 3A. Identificação PF — /afiliacao/identificacao-pf ==
+(Usado apenas quando o documento é CPF)
+Entradas:
+Nome completo
+Sexo
+Data de nascimento
+Nacionalidade
+Endereço (CEP, UF, logradouro, número, bairro)
+Profissão
+=== Validações ===
+Todos os campos obrigatórios
+CEP e UF válidos
+=== Saída ===
+→ Avança para Perfil
+== 3B. Identificação PJ — /afiliacao/identificacao-pj ==
+(Usado apenas quando o documento é CNPJ)
+Entradas:
+Razão social
+CNPJ
+Endereço comercial
+Representante legal (nome, CPF, e-mail)
+=== Validações ===
+CNPJ válido
+CEP e UF válidos
+Todos os campos obrigatórios
+=== Saída ===
+→ Avança para Documentos PJ
+== 4. Documentos PJ — /afiliacao/documentos-pj ==
+(Etapa obrigatória somente para CNPJ)
+Entradas:
+Upload das certidões negativas exigidas
+=== Validações ===
+Formato válido
+Tamanho permitido
+Todas as certidões obrigatórias devem ser anexadas
+=== Saída ===
+→ Avança para Perfil
+== 5. Formulário de Perfil — /afiliacao/perfil ==
+(Para CPF → vem direto da Identificação PF)
+(Para CNPJ → chega após Documentos PJ)
+Entradas:
+Biografia
+Habilidades
+Interesses
+=== Validações ===
+Pelo menos 1 habilidade
+Pelo menos 1 interesse
+=== Saída ===
+→ Avança para Termo de Compromisso
+== 6. Termo de Compromisso — /afiliacao/termo ==
+O usuário deve ler e aceitar o termo.
+=== Regras ===
+Se recusar → processo encerrado, status permanece em RASCUNHO
+Se aceitar → segue para validação de e-mail
+== 7. Registro da Solicitação ==
+Após aceitar o termo:
+A afiliação é registrada
+Status inicial: AGUARDANDO_VALIDACAO
+Definição do tipo:
+CPF → VoluntarioPF
+CNPJ → VoluntarioPJ
+== 8. Envio de E-mail de Validação — /afiliacao/confirmacao-email ==
+O sistema:
+Invalida tokens anteriores
+Gera token com validade de 24h
+Envia link de validação:
+/afiliacao/validar-email?token=XYZ
+Também oferece opção de reenviar o e-mail.
+== 9. Validação do E-mail — /afiliacao/validar-email ==
+Ao clicar no link:
+Token é validado
+Status muda para AGUARDANDO_APROVACAO
+Token é marcado como utilizado
+Usuário é redirecionado para criar senha
 
 #### UC003 — Aprovar Afiliação
 - Tela 1 – Pendências: filtros por texto, PF/PJ e período; lista candidatos em AG_APROVAÇÃO.
