@@ -267,6 +267,7 @@ Usuário é redirecionado para criar senha
 - Representante
 - ONG
 - Campanha
+- Capacidade
 - Notificação
 - Recomendação
 
