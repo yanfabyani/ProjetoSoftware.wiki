@@ -137,7 +137,7 @@ As regras de negócio garantem integridade e segurança no cadastro.
 * Apresenta informações sobre o processo de afiliação.
 * Usuário clica em Solicitar Afiliação para iniciar.
 
-<img src="https://github.com/user-attachments/assets/8a0f3381-5b3c-476b-8b83-9c48ccb6f8dd" alt="tela 14" width="40%">
+<img src="https://github.com/user-attachments/assets/beb82ad5-4a3a-49f3-ac59-411b5237fc93" alt="tela16" width="40%">
 
 ***
 
@@ -153,7 +153,7 @@ Documento ou e-mail já cadastrados
 CPF → Identificação PF
 CNPJ → Identificação PJ
 
-<img src="https://github.com/user-attachments/assets/ffd1f661-aac8-46d7-9070-9fdf597b7330" alt="tela2" width="40%">
+<img src="https://github.com/user-attachments/assets/8a0f3381-5b3c-476b-8b83-9c48ccb6f8dd" alt="tela 14" width="40%">
 
 ***
 
@@ -210,7 +210,7 @@ O usuário deve ler e aceitar o termo.
 Se recusar → processo encerrado, status permanece em RASCUNHO
 Se aceitar → segue para validação de e-mail
 
-<img src="https://github.com/user-attachments/assets/be1fdf59-1f47-43c6-b07e-f1b47ba20ec8" alt="tela7" width="40%">
+<img src="https://github.com/user-attachments/assets/c96afd8b-9c66-425a-b8c8-e432abe39c95" alt="tela15" width="40%">
 
 ***
 
@@ -260,6 +260,8 @@ Usuário é redirecionado para criar senha
 - EmailValidação
 - Conta Acesso
 - Termo de Compromisso
+- Aceite do Termo
+- Itens de Aceite
 - Afiliacao
 - Certidão
 - Representante
@@ -267,8 +269,7 @@ Usuário é redirecionado para criar senha
 - Campanha
 - Notificação
 - Recomendação
-- Aceite do Termo
-- Itens de Aceite
+
 
 
 
