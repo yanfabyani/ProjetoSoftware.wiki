@@ -124,7 +124,7 @@ As regras de negócio garantem integridade e segurança no cadastro.
 
 ***
 
-- Esta entrega foi corrigida conforme observação do primeiro bimestre.
+- Entrega corrigida conforme observação do primeiro bimestre:
 
 ***
 
