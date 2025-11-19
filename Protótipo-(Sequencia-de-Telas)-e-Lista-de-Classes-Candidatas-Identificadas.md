@@ -194,7 +194,7 @@ Todas as certidões obrigatórias devem ser anexadas
 == 5. Formulário de Perfil ==
 (Para CPF → vem direto da Identificação PF)
 (Para CNPJ → chega após Documentos PJ)
-*Validações
+* Validações
 Pelo menos 1 habilidade
 Pelo menos 1 interesse
 * Saída
