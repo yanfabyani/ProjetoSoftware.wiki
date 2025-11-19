@@ -13,7 +13,7 @@
 
 - Diagrama final revisado e corrigido:
 
-<img width="1275" height="981" alt="image" src="https://github.com/user-attachments/assets/0ec1b34b-d279-4235-a080-b8a8e5b7fdf1" />
+<img width="1275" height="981" alt="image" src="https://github.com/user-attachments/assets/d6608790-1639-4cd7-b870-1a78e1a2e581" />
 
 ***
 
