@@ -1,4 +1,4 @@
-- Entrega do primeiro bimestre.
+##  Entrega do primeiro bimestre.
 
 #### **PROTÓTIPO (UC002 — Solicitar Afiliação)**
 
@@ -124,7 +124,7 @@ As regras de negócio garantem integridade e segurança no cadastro.
 
 ***
 
-- Entrega corrigida conforme observação do primeiro bimestre:
+##  Entrega corrigida conforme observação do primeiro bimestre:
 
 ***
 
