@@ -134,10 +134,15 @@ As regras de negócio garantem integridade e segurança no cadastro.
 #### UC002 — Solicitar Afiliação
 
 == 1. Tela Inicial — /afiliacao ==
-Apresenta informações sobre o processo de afiliação.
-Usuário clica em Solicitar Afiliação para iniciar.
+* Apresenta informações sobre o processo de afiliação.
+* Usuário clica em Solicitar Afiliação para iniciar.
+
+<img width="1024" height="1024" alt="tela1" src="https://github.com/user-attachments/assets/3f92a076-cc03-4ddc-b4f8-a75e1cb45f68" />
+
+***
+
 == 2. Formulário de Identificação — /afiliacao/solicitar ==
-O sistema coleta:
+* O sistema coleta:
 E-mail
 CPF ou CNPJ
 === Validações ===
@@ -147,20 +152,20 @@ Documento ou e-mail já cadastrados
 === Saídas ===
 CPF → Identificação PF
 CNPJ → Identificação PJ
+
+<img width="1024" height="1024" alt="tela2" src="https://github.com/user-attachments/assets/ffd1f661-aac8-46d7-9070-9fdf597b7330" />
+
+***
+
 == 3A. Identificação PF — /afiliacao/identificacao-pf ==
 (Usado apenas quando o documento é CPF)
-Entradas:
-Nome completo
-Sexo
-Data de nascimento
-Nacionalidade
-Endereço (CEP, UF, logradouro, número, bairro)
-Profissão
 === Validações ===
 Todos os campos obrigatórios
-CEP e UF válidos
-=== Saída ===
-→ Avança para Perfil
+
+<img width="1024" height="1536" alt="tela10" src="https://github.com/user-attachments/assets/11941481-0cd3-4492-a74c-26b426dea2d4" />
+
+***
+
 == 3B. Identificação PJ — /afiliacao/identificacao-pj ==
 (Usado apenas quando o documento é CNPJ)
 Entradas:
@@ -174,16 +179,24 @@ CEP e UF válidos
 Todos os campos obrigatórios
 === Saída ===
 → Avança para Documentos PJ
+
+<img width="1024" height="1536" alt="tela4" src="https://github.com/user-attachments/assets/ff478966-1390-4f23-94a9-d1752ff07223" />
+
+***
+
 == 4. Documentos PJ — /afiliacao/documentos-pj ==
 (Etapa obrigatória somente para CNPJ)
 Entradas:
 Upload das certidões negativas exigidas
 === Validações ===
-Formato válido
-Tamanho permitido
 Todas as certidões obrigatórias devem ser anexadas
 === Saída ===
 → Avança para Perfil
+
+<img width="1024" height="1024" alt="tela5" src="https://github.com/user-attachments/assets/a0cae41b-863f-47f2-ba2f-e2b7be9719fe" />
+
+***
+
 == 5. Formulário de Perfil — /afiliacao/perfil ==
 (Para CPF → vem direto da Identificação PF)
 (Para CNPJ → chega após Documentos PJ)
@@ -196,31 +209,42 @@ Pelo menos 1 habilidade
 Pelo menos 1 interesse
 === Saída ===
 → Avança para Termo de Compromisso
+
+<img width="1024" height="1536" alt="tela6" src="https://github.com/user-attachments/assets/7d5ead63-0b5b-4224-b604-6171751b2eb9" />
+
+***
+
 == 6. Termo de Compromisso — /afiliacao/termo ==
 O usuário deve ler e aceitar o termo.
 === Regras ===
 Se recusar → processo encerrado, status permanece em RASCUNHO
 Se aceitar → segue para validação de e-mail
-== 7. Registro da Solicitação ==
-Após aceitar o termo:
-A afiliação é registrada
-Status inicial: AGUARDANDO_VALIDACAO
-Definição do tipo:
-CPF → VoluntarioPF
-CNPJ → VoluntarioPJ
-== 8. Envio de E-mail de Validação — /afiliacao/confirmacao-email ==
+
+<img width="1024" height="1024" alt="tela7" src="https://github.com/user-attachments/assets/be1fdf59-1f47-43c6-b07e-f1b47ba20ec8" />
+
+***
+
+== 7. Envio de E-mail de Validação — /afiliacao/confirmacao-email ==
 O sistema:
 Invalida tokens anteriores
 Gera token com validade de 24h
 Envia link de validação:
-/afiliacao/validar-email?token=XYZ
-Também oferece opção de reenviar o e-mail.
-== 9. Validação do E-mail — /afiliacao/validar-email ==
+Também oferece opção de reenviar ao e-mail.
+
+<img width="1024" height="1024" alt="tela8" src="https://github.com/user-attachments/assets/25bc2651-0700-4dfe-8303-10bb316da7af" />
+
+***
+
+== 8. Validação do E-mail — /afiliacao/validar-email ==
 Ao clicar no link:
 Token é validado
 Status muda para AGUARDANDO_APROVACAO
 Token é marcado como utilizado
 Usuário é redirecionado para criar senha
+
+<img width="1024" height="1024" alt="tela9" src="https://github.com/user-attachments/assets/6f52a82a-729c-448a-b521-ae9bed5a32d9" />
+
+***
 
 #### UC003 — Aprovar Afiliação
 - Tela 1 – Pendências: filtros por texto, PF/PJ e período; lista candidatos em AG_APROVAÇÃO.
