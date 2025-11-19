@@ -1,11 +1,11 @@
 
 ***
 
-## Diagrama de Domínio - Consolidado - Revisado
+## Diagrama de Domínio - Solicitar Afiliação - Revisado
 - Todas as classes, seus atributos e relacionamentos.
 
 Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visualização com o MER.
-<img width="1335" height="979" alt="image" src="https://github.com/user-attachments/assets/c0b36693-849a-4dc6-b54b-85b6d286cac6" />
+<img width="1275" height="981" alt="Captura de Tela 2025-11-19 às 16 24 17" src="https://github.com/user-attachments/assets/b2ee49ff-458d-4f61-ac8e-2c425c839042" />
 
 ***
 
