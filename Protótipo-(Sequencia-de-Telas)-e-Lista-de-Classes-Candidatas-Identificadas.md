@@ -193,7 +193,7 @@ Todas as certidões obrigatórias devem ser anexadas
 === Saída ===
 → Avança para Perfil
 
-<img width="1024" height="1024" alt="tela5" src="https://github.com/user-attachments/assets/a0cae41b-863f-47f2-ba2f-e2b7be9719fe" />
+<img width="1024" height="1536" alt="tela11" src="https://github.com/user-attachments/assets/6f626817-d8db-4f86-8ec0-6e6a01432c85" />
 
 ***
 
