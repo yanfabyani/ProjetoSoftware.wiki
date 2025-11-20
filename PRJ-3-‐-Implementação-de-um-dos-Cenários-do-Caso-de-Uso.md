@@ -439,16 +439,7 @@ controllerEmail.enviarEmailRecuperacaoSenha(email, token, baseUrl, nome)
 - Idade mínima: 18 anos  
 - Tokens são sempre únicos por pessoa  
 - A senha só pode ser criada após validação de e-mail  
-- Apenas autenticados visualizam o painel de status  
-
----
-
-### Observações Importantes
-
-- Tokens possuem validade automática de 24h.  
-- Cada pessoa possui **apenas um token ativo** por vez.  
-- O ControllerEmail garante segurança e encadeamento correto entre as etapas.  
-- Após o login, o usuário vê seu status atual e aguarda aprovação.  
+- Apenas autenticados visualizam o painel de status   
 
 ---
 ### Demonstração Mysql
