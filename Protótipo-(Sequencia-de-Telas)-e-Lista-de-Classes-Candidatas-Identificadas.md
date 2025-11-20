@@ -1,4 +1,4 @@
-##  Entrega do primeiro bimestre.
+##  Entrega do primeiro bimestre:
 
 #### **PROTÓTIPO (UC002 — Solicitar Afiliação)**
 
