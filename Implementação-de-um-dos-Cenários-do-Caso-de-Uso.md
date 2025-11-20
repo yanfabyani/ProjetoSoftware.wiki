@@ -11,7 +11,6 @@
 - Spring Data JPA  
 - MySQL  
 - Thymeleaf  
-- Spring Mail  
 
 ### Estrutura do Caso de Uso
 
@@ -30,85 +29,117 @@ demo/
 
 ### Fluxo Completo do Caso de Uso UC002
 
-### • **1. Tela Inicial (`/afiliacao`)**
+### • **1. Tela Inicial **
 
-- Apresenta informações sobre como funciona a afiliação.  
-- Usuário inicia o processo clicando em *"Solicitar Afiliação"*.
+- Apresenta dois caminhos: “Solicitar Afiliação” ou “Já tenho cadastro”.
+- O usuário escolhe a opção desejada:
+* Solicitar Afiliação segue para a escolha do tipo de voluntário (PF ou PJ).
+* Já tenho cadastro leva para o fluxo de login, permitindo acessar status ou retomar a afiliação.
 
-<img width="932" height="689" alt="image" src="https://github.com/user-attachments/assets/e04b05af-11df-43e5-81b2-cc27fb2d1d2f" />
-
----
-
-### • **2. Formulário de Identificação (`/afiliacao/solicitar`)**
-
-O sistema coleta os dados pessoais do candidato:
-
-- E-mail  
-- CPF ou CNPJ  
-- Nome completo  
-- Sexo  
-- Data de nascimento  
-- Nacionalidade  
-- Endereço (rua, número, bairro, estado, CEP)  
-- Profissão  
-
-Validações:
-
-- E-mail não cadastrado anteriormente  
-- Todos os campos obrigatórios  
-
-Caso a validação falhe, o usuário permanece na mesma tela com mensagem de erro.
-
-<img width="1662" height="1019" alt="image" src="https://github.com/user-attachments/assets/6111df5c-642b-4412-9ea5-983add2e9fbd" />
+<img width="932" height="689" alt="image" src="https://github.com/user-attachments/assets/94a0c090-22ca-4d3e-a78d-2a7c782e5fa1" />
 
 ---
 
-### • **3. Formulário de Perfil (`/afiliacao/perfil`)**
+### • **2. Tela de Seleção PF/PJ **
 
-Após a identificação válida, o sistema coleta:
+- Apresenta como o voluntário quer se afiliar:
+* Voluntário Pessoa Física (PF)
+* Voluntário Pessoa Jurídica (PJ)
+- Ao escolher:
+* Se selecionar Pessoa Física, abre o formulário específico de PF.
+* Se selecionar Pessoa Jurídica, abre o formulário específico de PJ.
 
-- Habilidades  
-- Interesses  
-
-O perfil é vinculado automaticamente ao candidato.
-
-Validações:
-
-- É necessário selecionar ao menos **uma** habilidade  
-- É necessário selecionar ao menos **um** interesse  
+<img width="859" height="629" alt="image" src="https://github.com/user-attachments/assets/358ea053-b673-42dd-8d97-f5b8d025abcc" />
 
 ---
 
-### • **4. Termo de Compromisso (`/afiliacao/termo`)**
+Fluxo para novo voluntário PF
 
-- O sistema exibe o Termo de Compromisso.  
-- O candidato deve marcar que **concorda** com o termo.
+### • **3. Formulário Pessoa Física**
 
-Caso o termo não seja aceito:
+- Exibe campos de identificação da pessoa física (nome, e-mail, CPF, dados básicos).
+- O sistema:
+* Valida os campos obrigatórios.
+* Verifica se já existe pessoa com o mesmo e-mail.
+* Verifica se já existe voluntário PF com o mesmo CPF.
+- Comportamentos:
+* Se já existir pessoa com conta de acesso ativa, o usuário é orientado a fazer login para continuar.
+* Se já existir afiliação cadastrada, mas sem conta de acesso, o usuário é orientado a criar a conta de acesso reaproveitando o e-mail.
+* Se não houver conflitos, os dados da pessoa física são salvos e o fluxo segue para o preenchimento do perfil.
 
-- A solicitação é interrompida.  
-- O status da afiliação é definido como `BLOQUEADO`.
-
----
-
-### • **5. Registro da Solicitação de Afiliação**
-
-Após o aceite do termo:
-
-- Cria-se um registro na tabela `afiliacao`.  
-- O status inicial é definido como:
-
-```
-AGUARDANDO_VALIDACAO
-```
-
-- O sistema identifica se o documento é:
-  - CPF → Pessoa Física (VoluntarioPF)  
-  - CNPJ → Pessoa Jurídica (VoluntarioPJ)  
+<img width="859" height="964" alt="image" src="https://github.com/user-attachments/assets/512f8f87-b773-4b92-a764-2811ebe2d5ca" />
 
 ---
 
-### • **6. Envio de E-mail de Validação**
+### • **4. Tela de Perfil (PF)**
+
+- Recebe a pessoa já identificada.
+- Usuário informa:
+* Lista de habilidades (uma por linha).
+* Lista de interesses (uma por linha).
+- Regras:
+* É obrigatório informar pelo menos um item em habilidades.
+* É obrigatório informar pelo menos um item em interesses.
+- Após validação, o perfil é salvo e o fluxo segue para o termo de compromisso.
+
+<img width="859" height="610" alt="image" src="https://github.com/user-attachments/assets/75306053-6584-48f5-b397-5240c0b5e129" />
+
+---
+
+### • **5. Tela de Termo de Compromisso (PF)**
+
+- Exibe o texto do termo de compromisso vigente.
+- O usuário pode:
+- Aceitar o termo:
+* O sistema registra o aceite.
+* O status da afiliação é atualizado para seguir no fluxo.
+* É enviado um e-mail de validação para o endereço informado.
+- Recusar o termo:
+* O status da pessoa é definido como BLOQUEADO.
+* A tela informa que, sem aceite, a afiliação não pode prosseguir. 
+
+<img width="859" height="666" alt="image" src="https://github.com/user-attachments/assets/15773dd1-25d7-449c-9771-3a382155dbdb" />
+
+---
+
+### • **6. Tela de Confirmação de E-mail (PF)**
+
+- Informa para qual e-mail foi enviado o link de validação.
+- Orienta o usuário a acessar a caixa de entrada e clicar no link recebido para validar o e-mail.
+- Opção para cadastrar a senha de login.
+
+<img width="859" height="836" alt="image" src="https://github.com/user-attachments/assets/627df5d0-1290-464b-81c3-941b0dab81d5" />
+
+---
+
+Fluxo para novo voluntário PJ
+
+### • **3B. Formulário Pessoa Jurídica**
+
+- Exibe campos da instituição (razão social, e-mail, CNPJ, dados de contato) e faz as mesmas verificações que a etapa PF porém para PJ.
+
+<img width="859" height="836" alt="image" src="https://github.com/user-attachments/assets/f0e94b1b-f7d9-4a25-8647-87772c1d3990" />
+
+---
+
+### • **B. Tela de Certidões (PJ)**
+
+- Apresenta uma lista de tipos de certidão:
+* Certidão Negativa Federal
+* Certidão Negativa Trabalhista
+* Outros tipos necessários
+- O usuário:
+* Escolhe o tipo de certidão.
+* Informa/Anexa o documento conforme regra do sistema.
+
+<img width="859" height="540" alt="image" src="https://github.com/user-attachments/assets/277ca76b-ca58-4cde-8b2d-6078cb75d267" />
+
+- Após essa etapa, o fluxo segue para o perfil, e continua igual o fluxo para PF.
+
+---
+
+
+### • **7. Envio de E-mail de Validação**
 
 Nesta etapa o sistema aciona o **ControllerEmail**:
 
@@ -131,7 +162,7 @@ A tela `/afiliacao/confirmacao-email` informa que o e-mail foi enviado com suces
 
 ---
 
-### • **7. Validação do E-mail (`/afiliacao/validar-email?token=...`)**
+### • **8. Validação do E-mail (`/afiliacao/validar-email?token=...`)**
 
 Quando o usuário clica no link recebido por e-mail, o sistema:
 
@@ -158,34 +189,31 @@ controllerEmail.marcarTokenComoUtilizado(token)
 
 ---
 
-### • **8. Criação da Senha (`/auth/cadastro`)**
+### • **9. Usuário com cadastro prévio**
 
-Após validar o e-mail, o candidato é direcionado para criar sua senha de acesso.
-
-- Definição da senha  
-- Confirmação da senha  
-
-Ao concluir:
-
-- Uma `ContaAcesso` é criada e vinculada ao `Candidato`  
-- O usuário é direcionado para o login
+- Sempre que o sistema detecta que o e-mail/CPF/CNPJ já pertence a:
+- Uma pessoa com conta de acesso ativa:
+* Exibe mensagem informando que já existe cadastro.
+* Orienta o usuário a fazer login para acompanhar a afiliação ou iniciar nova solicitação (se permitido).
+- Uma afiliação já existente, mas sem conta de acesso:
+* Exibe mensagem explicando que é necessário criar uma senha de acesso.
+* Direciona para a tela de cadastro de conta, reutilizando o e-mail já cadastrado.
 
 ---
 
-### • **9. Tela de Login (`/auth/login`)**
+### • **10. Tela de Login**
 
 O usuário informa:
 
 - E-mail  
 - Senha criada anteriormente  
+- Opção de recuperação de senha.
 
-Após autenticação, é redirecionado à tela principal do candidato.
-
-<img width="1662" height="890" alt="image" src="https://github.com/user-attachments/assets/f62908b5-373c-46a8-be26-463766ef1449" />
+<img width="859" height="540" alt="image" src="https://github.com/user-attachments/assets/dae379f8-8a75-4759-88c0-ebda963bb59f" />
 
 ---
 
-### • **10. Tela de Status da Solicitação (Pós-login)**
+### • **11. Tela de Status da Solicitação (Pós-login)**
 
 Após o login, o usuário visualiza uma tela de acompanhamento da afiliação.
 
@@ -199,6 +227,9 @@ AGUARDANDO_APROVACAO
 ```
 
 e essa tela é a principal referência do usuário para acompanhar o processo.
+
+<img width="859" height="540" alt="image" src="https://github.com/user-attachments/assets/6d0e178a-8b31-4545-aaaf-2a3be4e6522d" />
+
 
 ---
 
@@ -215,15 +246,15 @@ e essa tela é a principal referência do usuário para acompanhar o processo.
 
 ## ControllerEmail (Serviço de Envio e Validação de E-mail)
 
-O `ControllerEmail` é o serviço responsável por todo o fluxo relacionado ao envio e ao controle de tokens usados na validação de e-mail e na recuperação de senha.
+O `ControllerEmail` é o serviço responsável por todo o fluxo relacionado ao envio e ao controle de tokens usados na validação de e-mail, na recuperação de senha e também para enviar a notificação de aprovação/recusa do candidato.
 
-Ele atua diretamente nos passos **6** e **7** do UC002.
+Ele atua diretamente nos passos **7** e **8** do UC002.
 
 ---
 
 ### • **1. Disparo de E-mail de Validação**
 
-Chamado no passo 6:
+Chamado no passo 7:
 
 ```
 controllerEmail.dispararEmailVerificacao(email, baseUrl)
@@ -241,7 +272,7 @@ Responsabilidades:
 
 ### • **2. Verificação de Token**
 
-Chamado no passo 7:
+Chamado no passo 8:
 
 ```
 controllerEmail.conferirTokenValido(token)
