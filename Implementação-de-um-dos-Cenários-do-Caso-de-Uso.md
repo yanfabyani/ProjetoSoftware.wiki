@@ -29,7 +29,7 @@ demo/
 Como ficou a organização dos códigos:
 
 ### * Web
- * HomeController.java
+> HomeController.java
 * Exibe a tela inicial do sistema.
 * Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
 * É o ponto de entrada do fluxo.
