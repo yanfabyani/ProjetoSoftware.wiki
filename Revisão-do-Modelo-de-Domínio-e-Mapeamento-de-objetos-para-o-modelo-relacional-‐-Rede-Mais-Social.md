@@ -5,7 +5,7 @@
 - Todas as classes, seus atributos e relacionamentos.
 
 Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visualização com o MER.
-<img width="1275" height="981" alt="image" src="https://github.com/user-attachments/assets/d6608790-1639-4cd7-b870-1a78e1a2e581" />
+<img width="967" height="838" alt="image" src="https://github.com/user-attachments/assets/911541cd-4373-4340-9283-cc3163440f0b" />
 
 ***
 
