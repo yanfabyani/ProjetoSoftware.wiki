@@ -449,3 +449,11 @@ controllerEmail.enviarEmailRecuperacaoSenha(email, token, baseUrl, nome)
 - Cada pessoa possui **apenas um token ativo** por vez.  
 - O ControllerEmail garante segurança e encadeamento correto entre as etapas.  
 - Após o login, o usuário vê seu status atual e aguarda aprovação.  
+
+---
+
+Como ficou o banco de dados da tabela candidato e conta_acesso após as solicitações:
+
+<img width="856" height="791" alt="image" src="https://github.com/user-attachments/assets/122c4f6e-4acd-4f60-b826-9ebb0e0e67e0" />
+
+***
