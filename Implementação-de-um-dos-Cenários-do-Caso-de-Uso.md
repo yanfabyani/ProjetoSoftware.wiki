@@ -28,7 +28,7 @@ demo/
 ---
 Como ficou a organização dos códigos:
 
-* Web
+**  Web
 - HomeController.java
 * Exibe a tela inicial do sistema.
 * Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
