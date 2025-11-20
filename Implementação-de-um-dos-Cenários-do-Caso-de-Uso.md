@@ -35,7 +35,7 @@ demo/
 - Apresenta informações sobre como funciona a afiliação.  
 - Usuário inicia o processo clicando em *"Solicitar Afiliação"*.
 
-<img width="1662" height="890" alt="image" src="https://github.com/user-attachments/assets/a689e647-3042-4a1c-9ff4-4a875c274571" />
+<img width="932" height="689" alt="image" src="https://github.com/user-attachments/assets/e04b05af-11df-43e5-81b2-cc27fb2d1d2f" />
 
 ---
 
