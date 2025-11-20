@@ -33,7 +33,7 @@ Como ficou a organização dos códigos:
 * Exibe a tela inicial do sistema.
 * Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
 * É o ponto de entrada do fluxo.
-- AfiliacaoWebController.java
+> AfiliacaoWebController.java
 * Controla todas as etapas da afiliação:
 * Tela PF/PJ
 * Formulários PF e PJ
@@ -42,7 +42,7 @@ Como ficou a organização dos códigos:
 * Termo de Compromisso
 * Confirmação de e-mail
 * Usa DTOs (FormularioPF, FormularioPerfil, ...) para receber dados da tela.
-- AuthWebController.java
+> AuthWebController.java
 * Controle completo de autenticação:
 * Login
 * Criar conta de acesso
@@ -51,7 +51,7 @@ Como ficou a organização dos códigos:
 * Salva dados de sessão: pessoaId, pessoaEmail, pessoaNome.
 
 ### * Controllers
-- ControllerAfiliacao.java
+> ControllerAfiliacao.java
 * Para todas as regras de afiliação:
 * Validação de e-mail, CPF e CNPJ
 * Criação da pessoa (PF ou PJ)
@@ -60,56 +60,56 @@ Como ficou a organização dos códigos:
 * Registrar aceite do termo
 * Integrar com envio de e-mail
 * Usa vários repositórios (pessoa, perfil, termo, afiliação etc.).
-- ControllerEmail.java
+> ControllerEmail.java
 * Envia e-mail de verificação após aceitar o termo.
 * Cria token de validação (EmailValidacao) e salva no banco.
 * Monta o link validar-email?token=....
 
 ### * Formulários
-- FormularioIdentificacao.java
+> FormularioIdentificacao.java
 * Recebe nome, e-mail, CPF/CNPJ e demais dados iniciais.
-- FormularioPF.java
+> FormularioPF.java
 * Campos específicos da pessoa física.
-- FormularioPJ.java
+> FormularioPJ.java
 * Campos específicos da pessoa jurídica (CNPJ, representante...).
-- FormularioPerfil.java
+> FormularioPerfil.java
 * Lista habilidades e interesses informados no formulário.
 
 ### * Entidades
-- Pessoa.java
+> Pessoa.java
 * Tabela principal do candidato.
 * Armazena dados básicos: nome, email, cpf/cnpj, endereço, e demais dados.
-- VoluntarioPF.java
+> VoluntarioPF.java
 * Tabela ligada a PF.
 * Armazena CPF e informações da PF.
-- VoluntarioPJ.java
+> VoluntarioPJ.java
 * Tabela de PJ.
 * Armazena CNPJ e dados da empresa.
-- Perfil.java
+> Perfil.java
 * Relacionado a habilidades e interesses.
-- Habilidade.java
+> Habilidade.java
 * Lista de habilidades informadas pelo usuário.
-- Interesse.java
+> Interesse.java
 * Lista de interesses selecionados.
-- Afiliacao.java
+> Afiliacao.java
 * Associação entre Pessoa + Perfil.
 * Mantém o status do processo:
 AGUARDANDO_APROVACAO
 FINALIZADA
 BLOQUEADO etc.
-- Certidao.java
+> Certidao.java
 * Documento obrigatório para PJ.
-- TermoCompromisso.java
+> TermoCompromisso.java
 * Texto atual do termo exibido no fluxo.
-- EmailValidacao.java
+> EmailValidacao.java
 * Token gerado para validar o e-mail.
 * Data de expiração.
-- ContaAcesso.java
+> ContaAcesso.java
 * E-mail + hash de senha.
 * Usado no login.
 
 ### * Repositorios
- Cada um usa JpaRepository para acesso sem SQL manual:
+- Cada um usa JpaRepository para acesso sem SQL manual:
 - PessoaRepository
 - VoluntarioPFRepository
 - VoluntarioPJRepository
@@ -121,7 +121,7 @@ BLOQUEADO etc.
 - ContaAcessoRepository
 - EmailValidacaoRepository
 - CertidaoRepository
-* Todos permitem:
+. Todos permitem:
 - findByEmail(...)
 - findByCpf(...)
 - findByCnpj(...)
