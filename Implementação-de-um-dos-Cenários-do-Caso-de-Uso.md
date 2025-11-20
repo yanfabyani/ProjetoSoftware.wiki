@@ -121,7 +121,7 @@ BLOQUEADO etc.
 - ContaAcessoRepository
 - EmailValidacaoRepository
 - CertidaoRepository
-. Todos permitem:
+_-_ Todos permitem:
 - findByEmail(...)
 - findByCpf(...)
 - findByCnpj(...)
