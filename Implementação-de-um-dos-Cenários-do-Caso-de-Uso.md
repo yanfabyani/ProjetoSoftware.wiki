@@ -28,11 +28,11 @@ demo/
 ---
 Como ficou a organização dos códigos:
 
-### Web
+### * Web
 - HomeController.java
-* Exibe a tela inicial do sistema.
-* Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
-* É o ponto de entrada do fluxo.
+Exibe a tela inicial do sistema.
+Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
+É o ponto de entrada do fluxo.
 - AfiliacaoWebController.java
 * Controla todas as etapas da afiliação:
 * Tela PF/PJ
@@ -65,7 +65,7 @@ Como ficou a organização dos códigos:
 * Cria token de validação (EmailValidacao) e salva no banco.
 * Monta o link validar-email?token=....
 
-* Formulários
+### * Formulários
 - FormularioIdentificacao.java
 * Recebe nome, e-mail, CPF/CNPJ e demais dados iniciais.
 - FormularioPF.java
@@ -75,7 +75,7 @@ Como ficou a organização dos códigos:
 - FormularioPerfil.java
 * Lista habilidades e interesses informados no formulário.
 
-* Entidades
+### * Entidades
 - Pessoa.java
 * Tabela principal do candidato.
 * Armazena dados básicos: nome, email, cpf/cnpj, endereço, e demais dados.
@@ -108,7 +108,7 @@ BLOQUEADO etc.
 * E-mail + hash de senha.
 * Usado no login.
 
-* Repositorios
+### * Repositorios
  Cada um usa JpaRepository para acesso sem SQL manual:
 - PessoaRepository
 - VoluntarioPFRepository
