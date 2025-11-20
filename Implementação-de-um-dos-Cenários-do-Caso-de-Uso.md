@@ -50,7 +50,7 @@ Como ficou a organização dos códigos:
 * Recuperação e redefinição de senha
 * Salva dados de sessão: pessoaId, pessoaEmail, pessoaNome.
 
-* Controllers
+### * Controllers
 - ControllerAfiliacao.java
 * Para todas as regras de afiliação:
 * Validação de e-mail, CPF e CNPJ
