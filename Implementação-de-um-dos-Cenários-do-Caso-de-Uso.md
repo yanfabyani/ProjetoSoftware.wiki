@@ -29,10 +29,10 @@ demo/
 Como ficou a organização dos códigos:
 
 ### * Web
-- HomeController.java
-Exibe a tela inicial do sistema.
-Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
-É o ponto de entrada do fluxo.
+* * HomeController.java
+* Exibe a tela inicial do sistema.
+* Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
+* É o ponto de entrada do fluxo.
 - AfiliacaoWebController.java
 * Controla todas as etapas da afiliação:
 * Tela PF/PJ
