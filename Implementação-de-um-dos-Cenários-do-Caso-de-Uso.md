@@ -29,7 +29,7 @@ demo/
 
 ### Fluxo Completo do Caso de Uso UC002
 
-### • **1. Tela Inicial **
+### • **1. Tela Inicial**
 
 - Apresenta dois caminhos: “Solicitar Afiliação” ou “Já tenho cadastro”.
 - O usuário escolhe a opção desejada:
@@ -40,7 +40,7 @@ demo/
 
 ---
 
-### • **2. Tela de Seleção PF/PJ **
+### • **2. Tela de Seleção PF/PJ**
 
 - Apresenta como o voluntário quer se afiliar:
 * Voluntário Pessoa Física (PF)
