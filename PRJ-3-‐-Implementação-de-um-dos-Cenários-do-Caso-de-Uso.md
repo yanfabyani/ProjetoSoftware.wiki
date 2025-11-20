@@ -456,4 +456,8 @@ Como ficou o banco de dados da tabela candidato e conta_acesso após as solicita
 
 <img width="856" height="791" alt="image" src="https://github.com/user-attachments/assets/122c4f6e-4acd-4f60-b826-9ebb0e0e67e0" />
 
+---
+
+Link do video do YouTube: https://www.youtube.com/watch?v=ue5u9dnM55Q 
+
 ***
