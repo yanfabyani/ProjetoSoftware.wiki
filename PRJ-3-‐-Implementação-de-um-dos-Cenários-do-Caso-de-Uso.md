@@ -31,107 +31,51 @@ Diagrama de Sequencia:
 
 ---
 Como ficou a organização dos códigos:
+### Web
 
-### * Web
-> HomeController.java
-* Exibe a tela inicial do sistema.
-* Permite escolher entre Solicitar Afiliação ou Já tenho cadastro.
-* É o ponto de entrada do fluxo.
-> AfiliacaoWebController.java
-* Controla todas as etapas da afiliação:
-* Tela PF/PJ
-* Formulários PF e PJ
-* Upload de Certidão (PJ)
-* Perfil
-* Termo de Compromisso
-* Confirmação de e-mail
-* Usa DTOs (FormularioPF, FormularioPerfil, ...) para receber dados da tela.
-> AuthWebController.java
-* Controle completo de autenticação:
-* Login
-* Criar conta de acesso
-* Logout
-* Recuperação e redefinição de senha
-* Salva dados de sessão: pessoaId, pessoaEmail, pessoaNome.
+| Camada | Pacote | Classe | Função no Fluxo |
+| --- | --- | --- | --- |
+| Web | `com.example.demo.web` | `HomeController` | Tela inicial; escolhe “Solicitar Afiliação” ou “Já tenho cadastro”. |
+| Web | `com.example.demo.web` | `AfiliacaoWebController` | Conduz todas as telas do processo (PF/PJ, formulários, certidão, perfil, termo, confirmação de e-mail) consumindo os DTOs. |
+| Web | `com.example.demo.web` | `AuthWebController` | Login, criação de conta, logout e redefinição de senha com dados de sessão (pessoaId, pessoaEmail, pessoaNome). |
 
-### * Controllers
-> ControllerAfiliacao.java
-* Para todas as regras de afiliação:
-* Validação de e-mail, CPF e CNPJ
-* Criação da pessoa (PF ou PJ)
-* Salvar perfil, habilidades e interesses
-* Criar afiliação e status
-* Registrar aceite do termo
-* Integrar com envio de e-mail
-* Usa vários repositórios (pessoa, perfil, termo, afiliação etc.).
-> ControllerEmail.java
-* Envia e-mail de verificação após aceitar o termo.
-* Cria token de validação (EmailValidacao) e salva no banco.
-* Monta o link validar-email?token=....
+### Controllers
 
-### * Formulários
-> FormularioIdentificacao.java
-* Recebe nome, e-mail, CPF/CNPJ e demais dados iniciais.
-> FormularioPF.java
-* Campos específicos da pessoa física.
-> FormularioPJ.java
-* Campos específicos da pessoa jurídica (CNPJ, representante...).
-> FormularioPerfil.java
-* Lista habilidades e interesses informados no formulário.
+| Camada | Pacote | Classe | Função no Fluxo |
+| --- | --- | --- | --- |
+| Controller | `com.example.demo.controller` | `ControllerAfiliacao` | Regras de negócio da afiliação: validações, criação PF/PJ, grava perfil/habilidades/interesses, cria afiliação/status, registra aceite e dispara e-mail usando os repositórios. |
+| Controller | `com.example.demo.controller` | `ControllerEmail` | Gera `EmailValidacao`, persiste token e envia o link `validar-email?token=...` após o termo. |
 
-### * Entidades
-> Pessoa.java
-* Tabela principal do candidato.
-* Armazena dados básicos: nome, email, cpf/cnpj, endereço, e demais dados.
-> VoluntarioPF.java
-* Tabela ligada a PF.
-* Armazena CPF e informações da PF.
-> VoluntarioPJ.java
-* Tabela de PJ.
-* Armazena CNPJ e dados da empresa.
-> Perfil.java
-* Relacionado a habilidades e interesses.
-> Habilidade.java
-* Lista de habilidades informadas pelo usuário.
-> Interesse.java
-* Lista de interesses selecionados.
-> Afiliacao.java
-* Associação entre Pessoa + Perfil.
-* Mantém o status do processo:
-AGUARDANDO_APROVACAO
-FINALIZADA
-BLOQUEADO etc.
-> Certidao.java
-* Documento obrigatório para PJ.
-> TermoCompromisso.java
-* Texto atual do termo exibido no fluxo.
-> EmailValidacao.java
-* Token gerado para validar o e-mail.
-* Data de expiração.
-> ContaAcesso.java
-* E-mail + hash de senha.
-* Usado no login.
+### Formulários (DTOs)
 
-### * Repositorios
-- Cada um usa JpaRepository para acesso sem SQL manual:
-- PessoaRepository
-- VoluntarioPFRepository
-- VoluntarioPJRepository
-- PerfilRepository
-- HabilidadeRepository
-- InteresseRepository
-- AfiliacaoRepository
-- TermoCompromissoRepository
-- ContaAcessoRepository
-- EmailValidacaoRepository
-- CertidaoRepository
+| Camada | Pacote | Classe | Função no Fluxo |
+| --- | --- | --- | --- |
+| Formulário | `com.example.demo.boundary` | `FormularioIdentificacao` | Dados iniciais |
+| Formulário | `com.example.demo.boundary` | `FormularioPF` | Campos específicos da pessoa física. |
+| Formulário | `com.example.demo.boundary` | `FormularioPJ` | Campos da pessoa jurídica (CNPJ, representante, certidão). |
+| Formulário | `com.example.demo.boundary` | `FormularioPerfil` | Lista habilidades e interesses informados. |
 
-Todos permitem:
-- findByEmail(...)
-- findByCpf(...)
-- findByCnpj(...)
-- findByToken(...)
-e consultas específicas conforme a entidade.
+### Entidades
+
+| Camada | Pacote | Classe | Função no Fluxo |
+| --- | --- | --- | --- |
+| Entidade | `com.example.demo.domain` | `Pessoa` | Base do candidato: identificação, contato, status e datas. |
+| Entidade | `com.example.demo.domain` | `VoluntarioPF` | Especialização PF; guarda CPF e atributos da pessoa física. |
+| Entidade | `com.example.demo.domain` | `VoluntarioPJ` | Especialização PJ; CNPJ, representante e dados da empresa. |
+| Entidade | `com.example.demo.domain` | `Perfil` | Relaciona habilidades e interesses do candidato. |
+| Entidade | `com.example.demo.domain` | `Habilidade` | Cada habilidade declarada. |
+| Entidade | `com.example.demo.domain` | `Interesse` | Interesses selecionados no formulário. |
+| Entidade | `com.example.demo.domain` | `Afiliacao` | Liga Pessoa + Perfil; guarda status do processo (AGUARDANDO_APROVACAO, FINALIZADA etc.). |
+| Entidade | `com.example.demo.domain` | `Certidao` | Documento obrigatório para PJ. |
+| Entidade | `com.example.demo.domain` | `TermoCompromisso` | Texto/versão do termo mostrado no fluxo. |
+| Entidade | `com.example.demo.domain` | `EmailValidacao` | Token e expiração usados para validar e-mail. |
+| Entidade | `com.example.demo.domain` | `ContaAcesso` | Credenciais de login (email/login + hash de senha). |
+
+### Repositórios (JpaRepository)
+
+| Camada | Pacote | Classe | Função no Fluxo |
+| --- | --- | --- | --- |
+| Repositório | `com.example.demo.repository` | `PessoaRepository`, `VoluntarioPFRepository`, `VoluntarioPJRepository`, `PerfilRepository`, `HabilidadeRepository`, `InteresseRepository`, `AfiliacaoRepository`, `TermoCompromissoRepository`, `ContaAcessoRepository`, `EmailValidacaoRepository`, `CertidaoRepository` | CRUD sem SQL manual e consultas como `findByEmail`, `findByCpf`, `findByCnpj`, `findByToken`, conforme a entidade. |
 
 ---
 
