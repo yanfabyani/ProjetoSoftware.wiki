@@ -12,6 +12,7 @@ Diagrama de Domínio:
 
 - Diagrama corrigido e somente para o caso UC002:
 <img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/9dd22f16-06fb-40ea-ba5e-ee855adfcd0e" />
+- Corrigido os pontos informados no feedback (classes, atributos, associações)
 
 ***
 
