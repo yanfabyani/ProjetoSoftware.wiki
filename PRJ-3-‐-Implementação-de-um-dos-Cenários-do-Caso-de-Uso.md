@@ -25,6 +25,10 @@ demo/
 └── repository/       # Acesso às tabelas via JPA
 ```
 
+Diagrama de Sequencia:
+
+<img width="1052" height="984" alt="image" src="https://github.com/user-attachments/assets/ee77f986-c9ee-4851-95f5-1634313ad88b" />
+
 ---
 Como ficou a organização dos códigos:
 
