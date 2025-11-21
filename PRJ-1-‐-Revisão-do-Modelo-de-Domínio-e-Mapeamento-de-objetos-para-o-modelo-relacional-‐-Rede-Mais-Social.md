@@ -10,7 +10,7 @@ Diagrama de Domínio:
 
 <img width="1263" height="977" alt="image" src="https://github.com/user-attachments/assets/9b2f03e4-e0b8-422c-a131-6fb3336c83c7" />
 
-- Diagrama corrigido:
+- Diagrama corrigido e somente para o caso UC002:
 <img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/9dd22f16-06fb-40ea-ba5e-ee855adfcd0e" />
 
 ***
