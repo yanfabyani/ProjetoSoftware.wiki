@@ -12,6 +12,7 @@
 ***
 
 - Diagrama final revisado e corrigido:
+- Revisadas as associações UML e corrigida a notação, incluídas as classes e relacionamentos faltantes do Cenário 1; e modelado o processo de aprovação do candidato, afiliação, campanhas, vagas e recomendações.
 
 <img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/85a4a2cd-7eb2-421e-b0df-30316e29a320" />
 
