@@ -12,7 +12,7 @@
 ***
 
 - Corrigido:
-<img width="1045" height="984" alt="image" src="https://github.com/user-attachments/assets/bb2a8a6d-30fe-4ebc-9fe3-b6ba1cc3d527" />
+<img width="1032" height="984" alt="image" src="https://github.com/user-attachments/assets/c6b4aa91-a405-4acf-82f6-bf2462528ca3" />
 
 ***
 
@@ -26,7 +26,7 @@
 
 - Diagrama de sequencia final corrigido:
 
-<img width="958" height="984" alt="image" src="https://github.com/user-attachments/assets/9289a6cf-275a-45f5-95cc-baca54a77223" />
+<img width="1032" height="984" alt="image" src="https://github.com/user-attachments/assets/114a8f5d-29b2-4672-bdf2-69265ed1679d" />
 
 - Contém apenas 1 caso conforme orientado pela professora.
 
