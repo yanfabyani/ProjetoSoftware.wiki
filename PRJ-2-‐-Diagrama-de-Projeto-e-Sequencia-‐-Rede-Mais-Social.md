@@ -13,6 +13,7 @@
 
 - Corrigido:
 <img width="975" height="980" alt="image" src="https://github.com/user-attachments/assets/3492f454-ba6e-4bd4-9538-62c15cf02a08" />
+- Corrigidos todos os pontos informados no feedback, incluindo estímulos, objetos, mensagens, métodos das classes de domínio, classes de projeto geradas, mapeamento de métodos e relacionamentos.
 
 ***
 
