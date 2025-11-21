@@ -4,8 +4,8 @@
 ## Diagrama de Domínio - Solicitar Afiliação - Revisado
 - Todas as classes, seus atributos e relacionamentos.
 
-Diagrama de Domínio da pagina anterior, apresentado novamente para melhor visualização com o MER.
-<img width="967" height="838" alt="image" src="https://github.com/user-attachments/assets/911541cd-4373-4340-9283-cc3163440f0b" />
+Diagrama de Domínio da pagina anterior (revisado e corrigido), apresentado novamente para melhor visualização com o MER.
+<img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/9dd22f16-06fb-40ea-ba5e-ee855adfcd0e" />
 
 ***
 
