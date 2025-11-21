@@ -22,6 +22,8 @@ Diagrama de Domínio da pagina anterior (revisado e corrigido), apresentado nova
 ***
 
 ### Script de construção do banco de dados exportado do MER
+
+```sql
 -- Criação da Entidade Principal
 CREATE TABLE CANDIDATO (
     id INT PRIMARY KEY,
