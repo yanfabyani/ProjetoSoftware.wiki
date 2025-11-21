@@ -26,7 +26,7 @@
 
 - Diagrama de sequencia final corrigido:
 
-<img width="1052" height="984" alt="image" src="https://github.com/user-attachments/assets/cc7b9c83-deb0-46eb-ad0f-c1a0ed9e2343" />
+<img width="1052" height="984" alt="image" src="https://github.com/user-attachments/assets/ee77f986-c9ee-4851-95f5-1634313ad88b" />
 
 - Contém apenas 1 caso conforme orientado pela professora.
 
