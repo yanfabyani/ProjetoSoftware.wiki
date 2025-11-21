@@ -26,7 +26,7 @@ Diagrama de Domínio da pagina anterior (revisado e corrigido), apresentado nova
 
 ***
 
-### Script de construção do banco de dados exportado do MER
+### Script de construção do banco de dados exportado do MER (corrigido)
 
 ```sql
 -- Criação da Entidade Principal
