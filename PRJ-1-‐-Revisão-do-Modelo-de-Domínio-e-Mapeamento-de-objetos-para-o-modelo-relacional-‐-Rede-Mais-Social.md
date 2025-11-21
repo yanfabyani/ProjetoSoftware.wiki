@@ -19,6 +19,11 @@ Diagrama de Domínio da pagina anterior (revisado e corrigido), apresentado nova
 
 - Para melhor visualização abrir a imagem em uma nova janela.
 
+- MER do dominio corrigido:
+
+<img width="1002" height="780" alt="image" src="https://github.com/user-attachments/assets/4bc5d351-4b64-44e0-9a96-1002b030ae36" />
+
+
 ***
 
 ### Script de construção do banco de dados exportado do MER
