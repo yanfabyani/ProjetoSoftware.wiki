@@ -46,7 +46,7 @@ Como ficou a organização dos códigos:
 | Controller | `com.example.demo.controller` | `ControllerAfiliacao` | Regras de negócio da afiliação: validações, criação PF/PJ, grava perfil/habilidades/interesses, cria afiliação/status, registra aceite e dispara e-mail usando os repositórios. |
 | Controller | `com.example.demo.controller` | `ControllerEmail` | Gera `EmailValidacao`, persiste token e envia o link `validar-email?token=...` após o termo. |
 
-### Formulários (DTOs)
+### Boundary (Formulários(DTOs))
 
 | Camada | Pacote | Classe | Função no Fluxo |
 | --- | --- | --- | --- |
