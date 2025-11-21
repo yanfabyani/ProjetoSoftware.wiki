@@ -125,6 +125,7 @@ As regras de negócio garantem integridade e segurança no cadastro.
 ***
 
 ##  Entrega corrigida conforme observação do primeiro bimestre:
+- Protótipo revisado com telas e lista de classes candidatas corrigida para conter apenas elementos de domínio.
 
 ***
 
