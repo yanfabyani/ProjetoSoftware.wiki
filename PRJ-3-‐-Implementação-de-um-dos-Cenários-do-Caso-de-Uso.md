@@ -31,7 +31,6 @@ Diagrama de Sequencia:
 
 ---
 Como ficou a organização dos códigos:
-Atualizei as tabelas com os nomes exatamente como aparecem no projeto (`*.java` para códigos e `*.html` para telas/templates). Basta copiar e colar na wiki.
 
 ### Web
 
