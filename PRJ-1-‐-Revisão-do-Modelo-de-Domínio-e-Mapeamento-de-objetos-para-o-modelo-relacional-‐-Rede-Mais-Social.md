@@ -18,324 +18,155 @@ Diagrama de Domínio da pagina anterior (revisado e corrigido), apresentado nova
 <img width="2029" height="1472" alt="MER-RedeMaisSocial" src="https://github.com/user-attachments/assets/d05633b0-3958-45d6-83d4-f8e71500cc21" />
 
 - Para melhor visualização abrir a imagem em uma nova janela.
-***
 
-### Modelo Lógico 
-- Cada entidade do MER virou uma tabela, e todos os relacionamentos foram transformados em chaves primárias e estrangeiras.
-<img width="2009" height="1686" alt="RedeMaisSocialLogico" src="https://github.com/user-attachments/assets/a5663702-d099-4083-aefe-34406bcdff1d" />
-
-- Para melhor visualização abrir a imagem em uma nova janela.
 ***
 
 ### Script de construção do banco de dados exportado do MER
-```sql
-/* Script Rede Mais Social*/
-
-CREATE TABLE Candidato (
-    ID BIGINT PRIMARY KEY,
-    cpfOucnpj VARCHAR(20) NOT NULL,
-    email VARCHAR(20) NOT NULL,
+-- Criação da Entidade Principal
+CREATE TABLE CANDIDATO (
+    id INT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    cpfOuCnpj VARCHAR(18) UNIQUE,
+    email VARCHAR(255) UNIQUE NOT NULL,
     dataNascimento DATE,
-    nacionalidade VARCHAR(20),
-    enderecoResidencial VARCHAR(20),
-    profissao VARCHAR(20),
-    status VARCHAR(20),
-    dataSolicitacao DATETIME NOT NULL,
-    nome VARCHAR(50) NOT NULL,
-    UNIQUE (cpfOucnpj, email)
+    nacionalidade VARCHAR(100),
+    enderecoResidencial VARCHAR(255),
+    profissao VARCHAR(100)
 );
 
-CREATE TABLE ONG (
-    FK_Candidato_ID BIGINT PRIMARY KEY,
-    missao VARCHAR(20),
-    cnpj VARCHAR(20) UNIQUE NOT NULL,
-    razaoSocial VARCHAR(20),
-    enderecoComercial VARCHAR(50),
-    areaAtuacao VARCHAR(20)
+-- Tabela de Herança: Voluntário Pessoa Física (PF)
+-- Usa o id do Candidato como PK e FK
+CREATE TABLE VOLUNTARIO_PF (
+    id_candidato INT PRIMARY KEY,
+    cpf VARCHAR(14) UNIQUE,
+    formacao VARCHAR(100),
+    FOREIGN KEY (id_candidato) REFERENCES CANDIDATO(id)
 );
 
-CREATE TABLE voluntarioPJ (
-    fk_Voluntario_fk_Candidato_ID BIGINT PRIMARY KEY,
-    representante VARCHAR(50) NOT NULL
+-- Tabela de Entidade Independente: Representante Legal
+CREATE TABLE REPRESENTANTE_LEGAL (
+    cpf VARCHAR(14) PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    cargo VARCHAR(100),
+    enderecoComercial VARCHAR(255)
 );
 
-CREATE TABLE Voluntario (
-    fk_Candidato_ID BIGINT PRIMARY KEY,
-    tipo VARCHAR(20) NOT NULL
+-- Tabela de Herança: Voluntário Pessoa Jurídica (PJ)
+-- Relacionamento N:1 com RepresentanteLegal (representadoPor)
+CREATE TABLE VOLUNTARIO_PJ (
+    id_candidato INT PRIMARY KEY,
+    cnpj VARCHAR(18) UNIQUE,
+    representante DATE, -- Não está claro se é a data do representante ou um campo de string
+    data DATE,
+    cpf_representante_legal VARCHAR(14),
+    FOREIGN KEY (id_candidato) REFERENCES CANDIDATO(id),
+    FOREIGN KEY (cpf_representante_legal) REFERENCES REPRESENTANTE_LEGAL(cpf)
 );
 
-CREATE TABLE voluntarioPF (
-    fk_Voluntario_fk_Candidato_ID BIGINT PRIMARY KEY,
-    cpf VARCHAR(20) UNIQUE NOT NULL
-);
-
-CREATE TABLE Habilidades (
-    ID BIGINT PRIMARY KEY,
-    fk_Perfil_ID BIGINT NOT NULL,
-    categoria VARCHAR(20) NOT NULL,
-    nome VARCHAR(50) NOT NULL,
-    nivel VARCHAR(20)
-);
-
-CREATE TABLE Perfil (
-    ID BIGINT PRIMARY KEY,
-    fk_Candidato_ID BIGINT NOT NULL,
-    UNIQUE (fk_Candidato_ID)
-);
-
-CREATE TABLE Interesses (
-    ID BIGINT PRIMARY KEY,
-    fk_Perfil_ID BIGINT NOT NULL,
-    categoria VARCHAR(20) NOT NULL,
-    nome VARCHAR(50) NOT NULL,
-    prioridade VARCHAR(20)
-);
-
-CREATE TABLE Necessidade (
-    ID BIGINT PRIMARY KEY,
-    fk_ONG_FK_Candidato_ID BIGINT NOT NULL,
-    tipo VARCHAR(20) NOT NULL,
-    descricao VARCHAR(50) NOT NULL,
-    prioridade VARCHAR(20),
-    dataNecessidade DATE
-);
-
-CREATE TABLE Capacidade (
-    ID BIGINT PRIMARY KEY,
-    fk_ONG_FK_Candidato_ID BIGINT NOT NULL,
-    tipo VARCHAR(20) NOT NULL,
-    descricao VARCHAR(50) NOT NULL,
-    disponibilidade VARCHAR(20)
-);
-
-CREATE TABLE Afiliacao (
-    ID BIGINT PRIMARY KEY,
-    fk_RepresentanteRede_ID BIGINT,
-    fk_Candidato_ID BIGINT UNIQUE NOT NULL,
+-- Tabela de Afiliacao (Relacionamento 1:1 com Candidato)
+CREATE TABLE AFILIACAO (
+    id_candidato INT PRIMARY KEY, -- Usa o id do Candidato como PK/FK para garantir 1:1
     dataSolicitacao DATETIME NOT NULL,
     dataAprovacao DATETIME,
-    status VARCHAR(20) NOT NULL,
-    motivoRecusa VARCHAR(80)
+    status VARCHAR(50),
+    motivoRecusa VARCHAR(255),
+    FOREIGN KEY (id_candidato) REFERENCES CANDIDATO(id)
 );
 
-CREATE TABLE TermoCompromisso (
-    ID BIGINT PRIMARY KEY,
-    fk_Candidato_ID BIGINT UNIQUE NOT NULL,
-    conteudo VARCHAR(20) NOT NULL,
-    versao VARCHAR(20) NOT NULL,
-    dataAceite DATETIME NOT NULL
-);
-
-CREATE TABLE Certidao (
-    ID BIGINT PRIMARY KEY,
-    fk_ONG_FK_Candidato_ID BIGINT,
-    fk_voluntarioPJ_fk_Voluntario_fk_Candidato_ID BIGINT,
-    tipo VARCHAR(20) NOT NULL,
-    dataEmissao DATE NOT NULL,
-    dataValidade DATE,
-    arquivo VARCHAR(20) NOT NULL,
-    valido BOOLEAN DEFAULT TRUE,
-    CHECK (
-      (fk_ONG_FK_Candidato_ID IS NOT NULL AND fk_voluntarioPJ_fk_Voluntario_fk_Candidato_ID IS NULL)
-      OR
-      (fk_ONG_FK_Candidato_ID IS NULL AND fk_voluntarioPJ_fk_Voluntario_fk_Candidato_ID IS NOT NULL)
-    )
-);
-
-CREATE TABLE EmailValidacao (
-    ID BIGINT PRIMARY KEY,
-    fk_Candidato_ID BIGINT NOT NULL,
-    token VARCHAR(20) UNIQUE NOT NULL,
-    dataEnvio DATETIME NOT NULL,
-    dataExpiracao DATETIME NOT NULL,
-    utilizado BOOLEAN DEFAULT FALSE
-);
-
-CREATE TABLE RepresentanteLegal (
-    ID BIGINT PRIMARY KEY,
-    fk_voluntarioPJ_fk_Voluntario_fk_Candidato_ID BIGINT UNIQUE NOT NULL,
-    nome VARCHAR(50) NOT NULL,
-    email VARCHAR(20) NOT NULL,
-    cpf VARCHAR(20) NOT NULL,
-    cargo VARCHAR(20)
-);
-
-CREATE TABLE ContaAcesso (
-    ID BIGINT PRIMARY KEY,
-    fk_Candidato_ID BIGINT NOT NULL,
-    login VARCHAR(20) NOT NULL,
-    senha VARCHAR(20) NOT NULL,
+-- Tabela de ContaAcesso (Relacionamento 1:1 com Afiliacao)
+CREATE TABLE CONTA_ACESSO (
+    id_afiliacao INT PRIMARY KEY, -- Usa o id da Afiliacao (que é o id do Candidato) como PK/FK
+    login VARCHAR(100) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL,
     dataCriacao DATETIME NOT NULL,
-    ativo BOOLEAN DEFAULT TRUE,
-    UNIQUE (login, fk_Candidato_ID)
+    ativo BOOLEAN,
+    FOREIGN KEY (id_afiliacao) REFERENCES AFILIACAO(id_candidato)
 );
 
-CREATE TABLE RepresentanteRede (
-    ID BIGINT PRIMARY KEY,
-    nome VARCHAR(50) NOT NULL,
-    email VARCHAR(50) NOT NULL,
-    matricula VARCHAR(20) NOT NULL,
-    UNIQUE (matricula, email)
+-- Tabela de EmailValidacao (Relacionamento 0..1 com Afiliacao)
+CREATE TABLE EMAIL_VALIDACAO (
+    token VARCHAR(255) PRIMARY KEY,
+    id_afiliacao INT UNIQUE NOT NULL, -- FK de Afiliacao. UNIQUE garante 0..1
+    dataEnvio DATETIME,
+    dataExpiracao DATETIME,
+    utilizado BOOLEAN,
+    FOREIGN KEY (id_afiliacao) REFERENCES AFILIACAO(id_candidato)
 );
 
-CREATE TABLE Campanha (
-    ID BIGINT PRIMARY KEY,
-    titulo VARCHAR(80) NOT NULL,
-    descricao VARCHAR(80),
-    dataInicio DATE NOT NULL,
-    dataFim DATE,
-    ativa BOOLEAN
+-- Tabela de TermoCompromisso (Entidade Principal)
+CREATE TABLE TERMO_COMPROMISSO (
+    versao VARCHAR(50) PRIMARY KEY,
+    conteudo TEXT,
+    creationDateTime DATETIME,
+    data DATE
 );
 
-CREATE TABLE Notificacao (
-    ID BIGINT PRIMARY KEY,
-    fk_Afiliacao_ID BIGINT NOT NULL,
-    tipo VARCHAR(50) NOT NULL,
-    assunto VARCHAR(80) NOT NULL,
-    mensagem VARCHAR(50),
-    dataEnvio DATETIME NOT NULL,
-    enviada BOOLEAN DEFAULT FALSE
+-- Tabela de ItemTermo (Relacionamento N:1 com TermoCompromisso)
+CREATE TABLE ITEM_TERMO (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- Chave sintética para garantir PK
+    descricao VARCHAR(255),
+    ordem INT,
+    versao_termo VARCHAR(50) NOT NULL,
+    FOREIGN KEY (versao_termo) REFERENCES TERMO_COMPROMISSO(versao)
 );
 
-CREATE TABLE Recomendacao (
-    ID BIGINT PRIMARY KEY,
-    fk_RepresentanteRede_ID BIGINT NOT NULL,
-    fk_Candidato_ID BIGINT NOT NULL,
-    dataRecomendacao DATETIME NOT NULL,
-    observacao VARCHAR(50)
+-- Tabela de ItemAceiteTermo (Relacionamento N:1 com TermoCompromisso)
+CREATE TABLE ITEM_ACEITE_TERMO (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    aceite BOOLEAN,
+    versao_termo VARCHAR(50) NOT NULL,
+    FOREIGN KEY (versao_termo) REFERENCES TERMO_COMPROMISSO(versao)
 );
 
-CREATE TABLE inclui (
-    fk_Recomendacao_ID BIGINT NOT NULL,
-    fk_Campanha_ID BIGINT NOT NULL,
-    PRIMARY KEY (fk_Recomendacao_ID, fk_Campanha_ID)
+-- Tabela de Aceite (Relacionamento N:1 com TermoCompromisso e Afiliacao)
+CREATE TABLE ACEITE_AFILIACAO_TERMO (
+    id_afiliacao INT NOT NULL,
+    versao_termo VARCHAR(50) NOT NULL,
+    -- Aqui poderiam ir os detalhes do aceite, se necessário.
+    PRIMARY KEY (id_afiliacao, versao_termo), -- Chave composta
+    FOREIGN KEY (id_afiliacao) REFERENCES AFILIACAO(id_candidato),
+    FOREIGN KEY (versao_termo) REFERENCES TERMO_COMPROMISSO(versao)
 );
 
-CREATE TABLE tem (
-    fk_Recomendacao_ID BIGINT NOT NULL,
-    fk_ONG_FK_Candidato_ID BIGINT NOT NULL,
-    PRIMARY KEY (fk_Recomendacao_ID, fk_ONG_FK_Candidato_ID)
+-- Tabela de Perfil (Relacionamento N:1 com Candidato)
+CREATE TABLE PERFIL (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- Chave sintética
+    id_candidato INT NOT NULL,
+    data DATETIME NOT NULL,
+    status VARCHAR(50),
+    FOREIGN KEY (id_candidato) REFERENCES CANDIDATO(id)
 );
- 
-ALTER TABLE ONG ADD CONSTRAINT FK_ONG_2
-    FOREIGN KEY (FK_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE voluntarioPJ ADD CONSTRAINT FK_voluntarioPJ_2
-    FOREIGN KEY (fk_Voluntario_fk_Candidato_ID)
-    REFERENCES Voluntario (fk_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Voluntario ADD CONSTRAINT FK_Voluntario_2
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE voluntarioPF ADD CONSTRAINT FK_voluntarioPF_2
-    FOREIGN KEY (fk_Voluntario_fk_Candidato_ID)
-    REFERENCES Voluntario (fk_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Habilidades ADD CONSTRAINT FK_Habilidades_2
-    FOREIGN KEY (fk_Perfil_ID)
-    REFERENCES Perfil (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Perfil ADD CONSTRAINT FK_Perfil_2
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Interesses ADD CONSTRAINT FK_Interesses_2
-    FOREIGN KEY (fk_Perfil_ID)
-    REFERENCES Perfil (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Necessidade ADD CONSTRAINT FK_Necessidade_2
-    FOREIGN KEY (fk_ONG_FK_Candidato_ID)
-    REFERENCES ONG (FK_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Capacidade ADD CONSTRAINT FK_Capacidade_2
-    FOREIGN KEY (fk_ONG_FK_Candidato_ID)
-    REFERENCES ONG (FK_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Afiliacao ADD CONSTRAINT FK_Afiliacao_2
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Afiliacao ADD CONSTRAINT FK_Afiliacao_3
-    FOREIGN KEY (fk_RepresentanteRede_ID)
-    REFERENCES RepresentanteRede (ID)
-    ON DELETE SET NULL;
- 
-ALTER TABLE TermoCompromisso ADD CONSTRAINT FK_TermoCompromisso_2
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Certidao ADD CONSTRAINT FK_Certidao_2
-    FOREIGN KEY (fk_ONG_FK_Candidato_ID)
-    REFERENCES ONG (FK_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Certidao ADD CONSTRAINT FK_Certidao_3
-    FOREIGN KEY (fk_voluntarioPJ_fk_Voluntario_fk_Candidato_ID)
-    REFERENCES voluntarioPJ (fk_Voluntario_fk_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE EmailValidacao ADD CONSTRAINT FK_EmailValidacao_2
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE RepresentanteLegal ADD CONSTRAINT FK_RepresentanteLegal_2
-    FOREIGN KEY (fk_voluntarioPJ_fk_Voluntario_fk_Candidato_ID)
-    REFERENCES voluntarioPJ (fk_Voluntario_fk_Candidato_ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE ContaAcesso ADD CONSTRAINT FK_ContaAcesso_2
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Notificacao ADD CONSTRAINT FK_Notificacao_2
-    FOREIGN KEY (fk_Afiliacao_ID)
-    REFERENCES Afiliacao (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Recomendacao ADD CONSTRAINT FK_Recomendacao_2
-    FOREIGN KEY (fk_RepresentanteRede_ID)
-    REFERENCES RepresentanteRede (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE Recomendacao ADD CONSTRAINT FK_Recomendacao_3
-    FOREIGN KEY (fk_Candidato_ID)
-    REFERENCES Candidato (ID)
-    ON DELETE CASCADE;
- 
-ALTER TABLE inclui ADD CONSTRAINT FK_inclui_1
-    FOREIGN KEY (fk_Recomendacao_ID)
-    REFERENCES Recomendacao (ID)
-    ON DELETE RESTRICT;
- 
-ALTER TABLE inclui ADD CONSTRAINT FK_inclui_2
-    FOREIGN KEY (fk_Campanha_ID)
-    REFERENCES Campanha (ID)
-    ON DELETE RESTRICT;
- 
-ALTER TABLE tem ADD CONSTRAINT FK_tem_1
-    FOREIGN KEY (fk_Recomendacao_ID)
-    REFERENCES Recomendacao (ID)
-    ON DELETE RESTRICT;
- 
-ALTER TABLE tem ADD CONSTRAINT FK_tem_2
-    FOREIGN KEY (fk_ONG_FK_Candidato_ID)
-    REFERENCES ONG (FK_Candidato_ID)
-    ON DELETE RESTRICT;
+
+-- Tabela de Habilidade (Relacionamento N:1 com Perfil)
+CREATE TABLE HABILIDADE (
+    id_perfil INT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    nivel VARCHAR(50),
+    PRIMARY KEY (id_perfil, nome), -- Chave composta
+    FOREIGN KEY (id_perfil) REFERENCES PERFIL(id)
+);
+
+-- Tabela de Interesse (Relacionamento N:1 com Perfil)
+CREATE TABLE INTERESSE (
+    id_perfil INT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    prioridade INT,
+    PRIMARY KEY (id_perfil, nome), 
+    FOREIGN KEY (id_perfil) REFERENCES PERFIL(id)
+);
+
+-- Tabela de Certidao (Relacionamento N:1 com Perfil)
+CREATE TABLE CERTIDAO (
+    id_perfil INT NOT NULL,
+    tipo VARCHAR(100) NOT NULL,
+    dataEmissao DATE,
+    dataValidade DATE,
+    arquivo VARCHAR(255),
+    valido BOOLEAN,
+    PRIMARY KEY (id_perfil, tipo), 
+    FOREIGN KEY (id_perfil) REFERENCES PERFIL(id)
+);
 ```
 
 ***
