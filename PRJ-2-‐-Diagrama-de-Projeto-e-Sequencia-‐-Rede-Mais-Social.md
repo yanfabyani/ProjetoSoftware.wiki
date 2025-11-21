@@ -12,7 +12,7 @@
 ***
 
 - Corrigido:
-<img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/33f8b328-8430-420e-9ab3-82dd5b6fff30" />
+<img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/7718716b-a762-4b3c-887b-bb963c983d63" />
 
 ***
 
