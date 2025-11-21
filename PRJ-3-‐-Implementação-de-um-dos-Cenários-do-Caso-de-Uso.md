@@ -394,7 +394,7 @@ controllerEmail.enviarEmailRecuperacaoSenha(email, token, baseUrl, nome)
 ### Demonstração Mysql
 Como ficou o banco de dados da tabela candidato e conta_acesso após as solicitações:
 
-<img width="856" height="791" alt="image" src="https://github.com/user-attachments/assets/122c4f6e-4acd-4f60-b826-9ebb0e0e67e0" />
+<img width="875" height="613" alt="image" src="https://github.com/user-attachments/assets/00108ae2-5d24-4402-af5c-abf60f2f16a7" />
 
 ---
 
