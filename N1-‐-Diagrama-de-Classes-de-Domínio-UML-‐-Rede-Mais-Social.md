@@ -13,7 +13,7 @@
 
 - Diagrama final revisado e corrigido:
 
-<img width="1178" height="983" alt="image" src="https://github.com/user-attachments/assets/1ec99dac-ea63-46e3-b29e-b018fcbcad7e" />
+<img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/d0d8fbc3-79e8-4e84-9390-8cc9557bb6b2" />
 
 ***
 
@@ -25,7 +25,7 @@
 <img width="792" height="486" alt="Captura de Tela 2025-10-29 às 22 32 16" src="https://github.com/user-attachments/assets/9d8e9a91-17de-4299-97a4-cb79e07042f9" />
 
 - Diagrama final revisado e corrigido:
-<img width="1178" height="983" alt="image" src="https://github.com/user-attachments/assets/d5e6851e-1c08-42eb-b36b-afaf30e7022e" />
+<img width="1288" height="984" alt="image" src="https://github.com/user-attachments/assets/33f40c89-0255-4056-9bf4-b743ff555c56" />
 
 ***
 
